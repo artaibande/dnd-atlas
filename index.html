@@ -1,68 +1,700 @@
+
+
 <!doctype html>
 <html lang="gl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#11130f">
-<title>D&D Atlas — Taboleiro de campaña</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131d">
+<title>D&D Atlas — Crónicas do Reino</title>
 <style>
-:root{color-scheme:dark;--bg:#11130f;--panel:#1b1d18;--panel2:#24261f;--line:#48483a;--gold:#e2bd72;--gold2:#a77c38;--text:#f5f0e5;--muted:#b8b29f;--green:#86d3a0;--red:#ed9286;--shadow:0 18px 50px #0006}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#373322 0,transparent 35%),radial-gradient(ellipse at 100% 25%,#202d25 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px clamp(14px,3vw,32px);border-bottom:1px solid #ffffff16;background:#11130fe8;backdrop-filter:blur(12px);position:sticky;top:0;z-index:10}
-.brand{display:flex;align-items:center;gap:12px}.brandmark{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#6b522b,#2c281d);border:1px solid #d7b56c77;font-size:25px;box-shadow:inset 0 1px #fff3}.brand h1{font-family:Georgia,serif;font-size:clamp(1.2rem,2vw,1.55rem);letter-spacing:.04em;margin:0;color:var(--gold)}.brand small{color:var(--muted);display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
-.header-actions,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,select,input{font:inherit;border-radius:10px;border:1px solid var(--line);background:#292b23;color:var(--text);padding:10px 12px;max-width:100%}input,select{width:100%}button{cursor:pointer;transition:transform .12s,border-color .12s,background .12s}button:hover{border-color:var(--gold);transform:translateY(-1px)}button:active{transform:translateY(0)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.primary{background:linear-gradient(135deg,#9b7538,#6c4d24);border-color:#d7b56c;color:#fff8e9;font-weight:700}.quiet{background:#ffffff07}.danger{border-color:#854a43;color:#ffb5a9}.iconbtn{padding:7px 10px}
-main{max-width:1540px;margin:auto;padding:clamp(12px,2.5vw,28px);display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}.panel{background:linear-gradient(145deg,#22241d,#191b17);border:1px solid #7772544d;border-radius:18px;padding:clamp(14px,2vw,22px);min-width:0;box-shadow:var(--shadow)}.sectionhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;color:var(--gold);font-weight:800}.sectionhead h2,.panel h2{font-family:Georgia,serif;font-size:1.25rem;margin:3px 0 0}.muted,small{color:var(--muted)}.board-meta{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}.room-pill{border:1px solid #d8b56855;background:#d8b56812;border-radius:99px;padding:5px 10px;color:var(--gold);font-weight:700;letter-spacing:.04em;max-width:220px;overflow-wrap:anywhere}
-.boardWrap{overflow:auto;border-radius:14px;border:1px solid #a79a6b66;background:#24291f;box-shadow:inset 0 0 0 4px #090b0880}.board{position:relative;isolation:isolate;min-width:560px;width:100%;aspect-ratio:12/8;overflow:hidden;background-color:#46513c;background-image:radial-gradient(ellipse at 12% 18%,#7e8252 0 2%,transparent 18%),radial-gradient(ellipse at 80% 72%,#6e7547 0 5%,transparent 23%),radial-gradient(ellipse at 55% 30%,#6c7650 0 2%,transparent 15%),linear-gradient(145deg,#3e4c38,#65704b 48%,#344537);background-size:100% 100%}
-.board:before{content:"";position:absolute;inset:-5%;z-index:-1;opacity:.42;background:repeating-linear-gradient(32deg,transparent 0 34px,#b6ad7b18 35px 38px,transparent 39px 71px),repeating-linear-gradient(118deg,transparent 0 52px,#17271c35 53px 57px,transparent 58px 100px);filter:blur(.4px)}.board:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0002,transparent 15% 85%,#0003),radial-gradient(ellipse at center,transparent 35%,#10180e66 100%);box-shadow:inset 0 0 45px #0b1009aa}
-.gridline{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#e8e3c329 1px,transparent 1px),linear-gradient(90deg,#e8e3c329 1px,transparent 1px);background-size:calc(100% / 12) calc(100% / 8);z-index:1}.terrain{position:absolute;pointer-events:none;opacity:.7;filter:drop-shadow(0 3px 2px #0006)}.rock{width:8%;height:6%;background:linear-gradient(140deg,#9a9a7d,#555d4c 65%,#303b31);clip-path:polygon(8% 70%,20% 25%,48% 5%,77% 20%,100% 65%,78% 95%,30% 100%)}.tree{font-size:clamp(18px,3vw,40px);filter:drop-shadow(0 4px 3px #0009);opacity:.7}.token{position:absolute;width:6.5%;min-width:30px;aspect-ratio:1;border-radius:50%;border:3px solid #f6e9c9;display:grid;place-items:center;font-weight:900;box-shadow:0 5px 10px #0009,inset 0 0 0 3px #0003;transform:translate(-50%,-50%);z-index:3;cursor:pointer;text-shadow:0 2px 4px #000b;font-size:clamp(11px,1.35vw,17px);transition:left .15s,top .15s,box-shadow .15s}.token:after{content:"";position:absolute;inset:3px;border:1px solid #ffffff55;border-radius:50%}.token.active{outline:3px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 7px #e2bd7228,0 7px 16px #000b}.token span{z-index:1}.boardfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.82rem}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
-.sidebar{display:grid;gap:18px;align-content:start}.initiativeTop{display:flex;justify-content:space-between;align-items:center;gap:10px}.turnbadge{font-size:.8rem;border:1px solid #d9b66f66;color:var(--gold);background:#d9b66f12;padding:5px 9px;border-radius:99px}.characterList{display:grid;gap:8px;margin-top:14px}.character{padding:10px;border:1px solid #ffffff12;background:#ffffff04;border-radius:12px;display:flex;gap:10px;align-items:center;cursor:pointer;min-width:0}.character:hover{border-color:#bda15d77}.character.selected{border-color:var(--gold);background:linear-gradient(100deg,#b68b3b20,#ffffff04)}.portrait{width:42px;height:42px;flex-shrink:0;border:2px solid #ffffffb5;border-radius:50%;display:grid;place-items:center;font-weight:900;text-shadow:0 2px 4px #000;font-size:1.1rem;box-shadow:inset 0 0 0 3px #0003}.charinfo{min-width:0;flex:1}.charinfo strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.charinfo small{font-size:.77rem}.turnmark{color:var(--gold);font-size:1.1rem}.subhead{margin:18px 0 8px;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800}.status{padding:11px 12px;border-radius:10px;background:#10120f;border:1px solid #ffffff10;color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}.ok{color:var(--green)!important}.err{color:var(--red)!important}.notice{border-left:3px solid var(--gold);padding:8px 12px;color:var(--muted);font-size:.84rem;background:#d9b66f09}
-label{display:grid;gap:6px;font-size:.87rem;color:var(--muted)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.colorfield{height:44px;padding:4px}#controller{display:none;max-width:560px;margin:16px auto;padding:18px}body.controller main{display:none!important}body.controller #controller{display:block!important;visibility:visible;opacity:1}body:not(.controller) #controller{display:none}body.controller header .sub{display:none}.controllerSelect{width:100%;min-height:54px;font-size:1.05rem}.dpad{display:grid;grid-template-columns:repeat(3,minmax(64px,92px));grid-template-rows:repeat(3,68px);gap:8px;justify-content:center;margin:22px 0;touch-action:manipulation}.dpad button{font-size:1.45rem;padding:0}.dpad .up{grid-column:2;grid-row:1}.dpad .left{grid-column:1;grid-row:2}.dpad .center{grid-column:2;grid-row:2;font-size:.76rem}.dpad .right{grid-column:3;grid-row:2}.dpad .down{grid-column:2;grid-row:3}.mobileOnly{display:none}dialog{max-width:560px;width:calc(100% - 28px);max-height:90vh;overflow:auto;background:#20221c;color:var(--text);border:1px solid #928052;border-radius:18px;padding:22px;box-shadow:0 30px 100px #000b}dialog::backdrop{background:#050704c9;backdrop-filter:blur(5px)}#qrDialog{text-align:center}#qrCode{display:flex;justify-content:center;align-items:center;background:#fff;padding:14px;border-radius:12px;width:max-content;max-width:100%;margin:18px auto;min-height:80px}#qrCode img,#qrCode canvas{max-width:100%;height:auto!important}#qrUrl{font-size:.78rem;overflow-wrap:anywhere;text-align:left;background:#10120f;padding:10px;border-radius:8px;color:var(--muted)}dialog h2{font-family:Georgia,serif;margin:0 0 6px;color:var(--gold)}.dialoghead{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:18px}.help{font-size:.82rem;color:var(--muted)}
-@media(max-width:900px){main{grid-template-columns:1fr}.sidebar{grid-template-columns:1fr 1fr}.sidebar .connectionPanel{grid-column:1/-1}}
-@media(max-width:600px){header{position:static}.header-actions{width:100%}.header-actions button{flex:1;font-size:.84rem;padding:9px 7px}main{padding:10px;gap:12px}.sidebar{grid-template-columns:1fr}.sidebar .connectionPanel{grid-column:auto}.panel{border-radius:14px;padding:14px}.board{min-width:500px}.mobileOnly{display:inline-flex}body.controller main{display:none}body.controller header .sub{display:none}body.controller #controller{display:block}body:not(.controller) #controller{display:none}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}}
-</style></head>
-<body>
-<header><div class="brand"><div class="brandmark">⚔</div><div><h1>D&D ATLAS</h1><small class="sub">Taboleiro de campaña · mesa física</small></div></div><div class="header-actions"><button id="boardMode">◈ Mapa</button><button id="controllerMode">🎮 Mando</button><button id="settingsBtn">⚙ Conexión</button></div></header>
-<main>
-<section class="panel"><div class="sectionhead"><div><div class="eyebrow">Zona de encontro</div><h2>Mapa de batalla</h2><small>12 × 8 casillas · selecciona unha ficha para controlala</small></div><div class="board-meta"><span>PARTIDA</span><span id="roomLabel" class="room-pill">mesa-demo</span></div></div>
-<div class="boardWrap"><div id="board" class="board" aria-label="Mapa de batalla"><div class="terrain rock" style="left:10%;top:16%"></div><div class="terrain rock" style="left:17%;top:20%;transform:scale(.7)"></div><div class="terrain rock" style="left:72%;top:12%;transform:scale(.8)"></div><div class="terrain rock" style="left:78%;top:17%;transform:scale(.65)"></div><div class="terrain tree" style="left:22%;top:67%">🌲</div><div class="terrain tree" style="left:29%;top:72%">🌲</div><div class="terrain tree" style="left:82%;top:52%">🌲</div><div class="terrain tree" style="left:88%;top:58%">🌲</div><div class="gridline"></div></div></div>
-<div class="boardfoot"><div class="legend"><span><i></i> Personaxe seleccionado</span><span>⌖ Usa as frechas para mover</span></div><div class="row"><button id="endTurn" class="primary">⚔ Pasar turno</button><button id="resetPositions" class="quiet">↺ Reiniciar</button></div></div><p class="notice" style="margin-bottom:0">Taboleiro de campaña para partidas presenciais. Os cambios gárdanse na mesa compartida de Supabase.</p></section>
-<aside class="sidebar"><section class="panel"><div class="initiativeTop"><div><div class="eyebrow">Grupo e criaturas</div><h2>Iniciativa</h2></div><span id="turnBadge" class="turnbadge">Turno 1</span></div><div id="characters" class="characterList"></div><button id="addCharacter" class="primary" style="width:100%;margin-top:12px">＋ Engadir personaxe</button><div class="help" style="margin-top:8px">Podes crear heroes, aliados, NPCs e monstros. Preme ▦ xunto a unha figura para xerar o seu QR individual.</div></section>
-<section class="panel connectionPanel"><div class="eyebrow">Estado da mesa</div><h2 style="margin-top:3px">Conexión</h2><div id="status" class="status" style="margin-top:12px">Sen configurar. Abre Conexión.</div><div class="subhead">Mesa privada</div><p class="muted" style="font-size:.84rem;margin:0">Usa un código longo e compárteo só cos participantes. Calquera persoa que coñeza o código pode entrar.</p></section></aside></main>
-<section id="controller" class="panel"><div class="eyebrow">Control táctil</div><h2>🎮 Mando do personaxe</h2><p class="muted">Escolle a túa ficha e móvea polo taboleiro compartido.</p><label>Personaxe<select id="mobileCharacter" class="controllerSelect"></select></label><div class="dpad"><button class="up" data-move="0,-1" aria-label="Arriba">▲</button><button class="left" data-move="-1,0" aria-label="Esquerda">◀</button><button class="center" id="mobileTurn">PASAR<br>TURNO</button><button class="right" data-move="1,0" aria-label="Dereita">▶</button><button class="down" data-move="0,1" aria-label="Abaixo">▼</button></div><div class="row" style="justify-content:center"><button id="mobileBoard">Ver mapa neste dispositivo</button></div><div id="mobileStatus" class="status" style="text-align:center;margin-top:12px">Conecta Supabase desde «Conexión».</div></section>
-<dialog id="characterDialog"><div class="dialoghead"><div><div class="eyebrow">Folla de criatura</div><h2 id="characterDialogTitle">Engadir personaxe</h2><div class="help">Crea unha ficha nova para esta campaña.</div></div><button type="button" id="closeCharacter" class="iconbtn">✕</button></div><form id="characterForm" class="formgrid"><label class="full">Nome<input id="charName" maxlength="40" required placeholder="Ex. Morthak o Esquecido"></label><label>Tipo<select id="charType"><option>Heroe</option><option>Aliado</option><option>NPC</option><option>Monstro</option><option>Xefe</option></select></label><label>Cor da ficha<input id="charColor" class="colorfield" type="color" value="#b85c45"></label><label class="full">Inicial ou símbolo (1–2 caracteres)<input id="charSymbol" maxlength="2" placeholder="M"></label><div class="row full" style="justify-content:flex-end;margin-top:6px"><button type="button" id="cancelCharacter">Cancelar</button><button type="submit" class="primary">Crear personaxe</button></div></form></dialog>
-<dialog id="qrDialog"><div class="dialoghead"><div><div class="eyebrow">Mando individual</div><h2 id="qrTitle">QR do personaxe</h2><div class="help">Escanéao co móbil para abrir o mando desta figura.</div></div><button type="button" id="closeQR" class="iconbtn">✕</button></div><div id="qrCode" aria-label="Código QR"></div><p id="qrHelp" class="help">O QR conecta coa mesa e selecciona o personaxe.</p><div id="qrUrl"></div><div class="row" style="justify-content:center;margin-top:14px"><button type="button" id="copyQRUrl">Copiar ligazón</button><button type="button" id="printQR" class="primary">Imprimir QR</button></div></dialog>
-<dialog id="settingsDialog"><div class="dialoghead"><div><div class="eyebrow">Configuración</div><h2>Conectar a mesa privada</h2><div class="help">Os datos gárdanse só neste navegador.</div></div><button type="button" id="closeSettings" class="iconbtn">✕</button></div><form id="settingsForm" class="formgrid"><label class="full">Project URL<input id="supabaseUrl" type="url" placeholder="https://o-teu-proxecto.supabase.co" autocomplete="url"></label><label class="full">Clave pública (publishable ou anon)<input id="supabaseKey" type="password" placeholder="sb_publishable_…" autocomplete="off"></label><label class="full">Código privado da mesa<input id="roomCode" minlength="8" maxlength="48" placeholder="dragon-rojo-7f3k9p" value="mesa-demo" autocomplete="off"></label><p class="notice full">Usa só a clave pública, nunca unha clave secreta. Emprega un código longo e difícil de adiviñar.</p><div class="row full" style="justify-content:flex-end"><button type="button" id="cancelSettings">Cancelar</button><button type="submit" class="primary">Gardar e conectar</button></div></form></dialog>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-(()=>{'use strict';const $=id=>document.getElementById(id);window.addEventListener('error',e=>{const msg='Erro da aplicación: '+(e.message||'non especificado');const status=$('mobileStatus');if(status){status.textContent=msg;status.className='status err'}console.error(msg,e.error||'')});window.addEventListener('unhandledrejection',e=>{const status=$('mobileStatus');if(status){status.textContent='Erro ao iniciar: '+(e.reason?.message||String(e.reason||'erro descoñecido'));status.className='status err'}console.error('Erro ao iniciar',e.reason)});
-const defaults=[{id:'ar',name:'Aria',type:'Heroe',color:'#c85d4b',symbol:'A'},{id:'bo',name:'Borin',type:'Heroe',color:'#477ec2',symbol:'B'},{id:'ly',name:'Lyra',type:'Heroe',color:'#8e62bd',symbol:'L'},{id:'th',name:'Thom',type:'Heroe',color:'#4c9c76',symbol:'T'}];
-const initialState={characters:defaults,positions:{ar:{x:2,y:2},bo:{x:4,y:4},ly:{x:8,y:3},th:{x:9,y:6}},turn:0,updatedAt:0};let state=JSON.parse(JSON.stringify(initialState));const startupParams=new URLSearchParams(location.search);let selected=startupParams.get('character')||'ar';let client=null,poller=null,connected=false,applyingRemote=false;let room=safeRoom(startupParams.get('room')||'mesa-demo');const sharedUrl=startupParams.get('sburl'),sharedKey=startupParams.get('sbkey');if(sharedUrl&&sharedKey){localStorage.setItem('dnda_url',sharedUrl);localStorage.setItem('dnda_key',sharedKey);startupParams.delete('sburl');startupParams.delete('sbkey');history.replaceState({},'',location.pathname+(startupParams.toString()?'?'+startupParams.toString():'')+location.hash);}
-function chars(){return Array.isArray(state.characters)&&state.characters.length?state.characters:defaults}function setStatus(msg,kind=''){ $('status').textContent=msg;$('status').className='status '+kind;$('mobileStatus').textContent=msg;$('mobileStatus').className='status '+kind }
-function safeRoom(v){return(v||'mesa-demo').trim().toLowerCase().replace(/[^a-z0-9_-]/g,'-').slice(0,48)||'mesa-demo'}function normalise(s){if(!s||!s.positions)return;const oldChars=Array.isArray(s.characters)&&s.characters.length?s.characters:defaults;const positions={...initialState.positions,...s.positions};oldChars.forEach((c,i)=>{if(!c.id)c.id='legacy-'+i;if(!c.color)c.color=defaults[i%defaults.length].color;if(!c.symbol)c.symbol=(c.name||'?').slice(0,1).toUpperCase();if(!positions[c.id])positions[c.id]={x:(i*2+1)%12,y:(i*3+1)%8}});state={characters:oldChars,positions,turn:Number.isInteger(s.turn)?s.turn:0,updatedAt:s.updatedAt||Date.now()};if(!chars().some(c=>c.id===selected))selected=chars()[0].id}
-function render(){const board=$('board');board.querySelectorAll('.token').forEach(n=>n.remove());const list=chars();list.forEach(c=>{const p=state.positions[c.id]||{x:0,y:0};const token=document.createElement('button');token.className='token'+(c.id===selected?' active':'');token.style.left=((p.x+.5)/12*100)+'%';token.style.top=((p.y+.5)/8*100)+'%';token.style.background=`radial-gradient(circle at 32% 25%,${c.color},${c.color} 48%,#161812 130%)`;token.title=`${c.name} · ${c.type} · casilla ${p.x+1}, ${p.y+1}`;const span=document.createElement('span');span.textContent=(c.symbol||c.name.slice(0,1)).slice(0,2);token.appendChild(span);token.addEventListener('click',()=>{selected=c.id;render()});board.appendChild(token)});
-$('characters').innerHTML='';list.forEach((c,i)=>{const p=state.positions[c.id]||{x:0,y:0};const el=document.createElement('div');el.className='character'+(c.id===selected?' selected':'');const portrait=document.createElement('div');portrait.className='portrait';portrait.style.background=`radial-gradient(circle at 30% 25%,${c.color},${c.color} 50%,#161812 130%)`;portrait.textContent=(c.symbol||c.name.slice(0,1)).slice(0,2);const info=document.createElement('div');info.className='charinfo';const name=document.createElement('strong');name.textContent=c.name;const sub=document.createElement('small');sub.textContent=`${c.type} · ${p.x+1}, ${p.y+1}`;info.append(name,sub);const actions=document.createElement('div');actions.className='row';actions.style.gap='4px';const edit=document.createElement('button');edit.type='button';edit.className='iconbtn';edit.title='Editar '+c.name;edit.setAttribute('aria-label','Editar '+c.name);edit.textContent='✎';edit.addEventListener('click',ev=>{ev.stopPropagation();editCharacter(c.id)});const qr=document.createElement('button');qr.type='button';qr.className='iconbtn';qr.title='QR de '+c.name;qr.setAttribute('aria-label','QR de '+c.name);qr.textContent='▦';qr.addEventListener('click',ev=>{ev.stopPropagation();openQR(c)});const del=document.createElement('button');del.type='button';del.className='iconbtn danger';del.title='Eliminar '+c.name;del.setAttribute('aria-label','Eliminar '+c.name);del.textContent='×';del.addEventListener('click',ev=>{ev.stopPropagation();deleteCharacter(c.id)});actions.append(edit,qr,del);const mark=document.createElement('span');mark.className='turnmark';mark.textContent=i===state.turn?'⚔':'';el.append(portrait,info,mark,actions);el.addEventListener('click',()=>{selected=c.id;render()});$('characters').appendChild(el)});
-const select=$('mobileCharacter');const current=selected;select.innerHTML='';list.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name+' · '+c.type;select.appendChild(o)});if(list.some(c=>c.id===current))select.value=current;$('turnBadge').textContent='Turno '+(state.turn+1)+' / '+list.length;$('roomLabel').textContent=room;$('endTurn').disabled=!list.length;$('mobileTurn').disabled=!list.length}
-function applyState(s){if(!s||!s.positions)return;applyingRemote=true;normalise(s);render();applyingRemote=false}
-function credentials(){return{url:localStorage.getItem('dnda_url')||'',key:localStorage.getItem('dnda_key')||''}}
-async function connect(){const c=credentials();if(poller)clearInterval(poller);if(!c.url||!c.key||!window.supabase){setStatus('Sen configurar. Abre «Conexión» para introducir URL e clave pública.');return}try{client=window.supabase.createClient(c.url.replace(/\/+$/,''),c.key);connected=false;setStatus('Conectando á mesa…');const {data,error}=await client.rpc('dnd_atlas_get_state',{p_room_code:room});if(error)throw error;if(data)applyState(data);else{const {error:e}=await client.rpc('dnd_atlas_save_state',{p_room_code:room,p_state:state});if(e)throw e}connected=true;setStatus('Conectado · mesa «'+room+'».','ok');poller=setInterval(async()=>{if(!client||document.hidden)return;try{const {data,error}=await client.rpc('dnd_atlas_get_state',{p_room_code:room});if(error)throw error;if(data&&(data.updatedAt||0)>(state.updatedAt||0))applyState(data)}catch(e){setStatus('Problema ao actualizar: '+(e.message||'erro de conexión'),'err')}},1500)}catch(e){connected=false;setStatus('Non se puido conectar: '+(e.message||'revisa a configuración SQL.'),'err')}}
-async function save(){if(applyingRemote)return;state.updatedAt=Date.now();render();if(!client){setStatus('Cambios locais; conecta Supabase para compartilos.');return}try{const {error}=await client.rpc('dnd_atlas_save_state',{p_room_code:room,p_state:state});if(error)throw error;setStatus(connected?'Conectado · cambios gardados.':'Cambios gardados.',connected?'ok':'')}catch(e){setStatus('Non se puido gardar: '+e.message,'err')}}
-function move(dx,dy){const p=state.positions[selected]||{x:0,y:0};state.positions[selected]={x:Math.max(0,Math.min(11,p.x+dx)),y:Math.max(0,Math.min(7,p.y+dy))};save()}
-function nextTurn(){const list=chars();if(!list.length)return;state.turn=(state.turn+1)%list.length;selected=list[state.turn].id;save()}
-function mode(which){
-  const active = which === 'controller';
-  document.body.classList.toggle('controller', active);
-  document.querySelector('main').style.setProperty(
-    'display', active ? 'none' : '', 'important'
-  );
-  $('controller').style.setProperty(
-    'display', active ? 'block' : 'none', 'important'
-  );
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#0d1018; --panel:#171c29; --panel2:#202739;
+  --line:#343e53; --gold:#d5ad62; --gold2:#f1d69b;
+  --text:#ece8df; --muted:#9ba6b9;
+  --green:#72c7a0; --red:#e47d7d;
 }
-function openCharacter(){ $('characterForm').reset();$('charColor').value='#b85c45';$('characterDialogTitle').textContent='Engadir personaxe';$('characterForm').dataset.editId='';$('characterForm').querySelector('button[type="submit"]').textContent='Crear personaxe';$('characterDialog').showModal()}
-$('boardMode').addEventListener('click',()=>mode('board'));$('controllerMode').addEventListener('click',()=>mode('controller'));$('mobileBoard').addEventListener('click',()=>mode('board'));$('endTurn').addEventListener('click',nextTurn);$('mobileTurn').addEventListener('click',nextTurn);document.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',()=>move(...b.dataset.move.split(',').map(Number))));$('mobileCharacter').addEventListener('change',e=>{selected=e.target.value;render()});$('resetPositions').addEventListener('click',()=>{if(confirm('Reiniciar as posicións e o turno para toda a mesa?')){state.positions={};chars().forEach((c,i)=>state.positions[c.id]={x:[2,4,8,9][i%4],y:[2,4,3,6][i%4]});state.turn=0;selected=chars()[0]?.id||'';save()}});
-$('addCharacter').addEventListener('click',openCharacter);$('closeCharacter').addEventListener('click',()=>$('characterDialog').close());$('cancelCharacter').addEventListener('click',()=>$('characterDialog').close());$('characterForm').addEventListener('submit',e=>{e.preventDefault();const name=$('charName').value.trim();if(!name)return;const editId=$('characterForm').dataset.editId;const symbol=($('charSymbol').value.trim()||name.slice(0,1)).slice(0,2).toUpperCase();if(editId){const c=chars().find(x=>x.id===editId);if(!c)return;c.name=name;c.type=$('charType').value;c.color=$('charColor').value;c.symbol=symbol}else{const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);const c={id,name,type:$('charType').value,color:$('charColor').value,symbol};state.characters=[...chars(),c];state.positions[id]={x:Math.floor(Math.random()*12),y:Math.floor(Math.random()*8)};selected=id}$('characterForm').dataset.editId='';$('characterDialog').close();save()});
-function editCharacter(id){const c=chars().find(x=>x.id===id);if(!c)return;$('charName').value=c.name;$('charType').value=c.type;$('charColor').value=c.color;$('charSymbol').value=c.symbol;$('characterDialogTitle').textContent='Editar personaxe';$('characterForm').dataset.editId=c.id;$('characterForm').querySelector('button[type="submit"]').textContent='Gardar cambios';$('characterDialog').showModal()}
-function deleteCharacter(id){const c=chars().find(x=>x.id===id);if(!c)return;if(chars().length===1){alert('Debe quedar polo menos un personaxe.');return}if(!confirm('Eliminar '+c.name+' da mesa compartida?'))return;state.characters=chars().filter(x=>x.id!==id);delete state.positions[id];state.turn=state.turn%state.characters.length;if(selected===id)selected=state.characters[0].id;save()}
-function openQR(character){const c=credentials();if(!c.url||!c.key){alert('Antes de crear o imprimir os QR, abre «Conexión» e garda a URL e a clave pública de Supabase.');$('settingsDialog').showModal();return}if(!window.QRCode){alert('Non se puido cargar o xerador de QR. Comproba a conexión a Internet e volve intentalo.');return}const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('character',character.id);u.searchParams.set('room',room);u.searchParams.set('sburl',c.url);u.searchParams.set('sbkey',c.key);$('qrTitle').textContent='QR · '+character.name;$('qrCode').innerHTML='';$('qrUrl').textContent=u.href;$('qrHelp').textContent='Ao escanealo, o móbil gardará a configuración pública e abrirá o mando de '+character.name+'. Non compartas unha clave secreta de Supabase.';new QRCode($('qrCode'),{text:u.href,width:240,height:240,colorDark:'#11130f',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});$('qrDialog').showModal()}
-$('closeQR').addEventListener('click',()=>$('qrDialog').close());$('copyQRUrl').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('qrUrl').textContent);$('copyQRUrl').textContent='Copiado ✓';setTimeout(()=> $('copyQRUrl').textContent='Copiar ligazón',1600)}catch(e){alert('Non se puido copiar automaticamente. Mantén premida a ligazón para copiala.')}});$('printQR').addEventListener('click',()=>{const w=window.open('','_blank','width=420,height=520');if(!w){alert('O navegador bloqueou a ventá de impresión. Permite ventás emerxentes e téntao de novo.');return}const code=$('qrCode').innerHTML;w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+$('qrTitle').textContent+'</title><style>body{font:18px system-ui;text-align:center;padding:24px;color:#111}img{max-width:100%}canvas{max-width:100%}</style></head><body><h1>'+$('qrTitle').textContent+'</h1>'+code+'<p>Escanea para controlar esta figura</p><script>window.onload=()=>window.print()<\/script></body></html>');w.document.close()});
-$('settingsBtn').addEventListener('click',()=>{const c=credentials();$('supabaseUrl').value=c.url;$('supabaseKey').value=c.key;$('roomCode').value=room;$('settingsDialog').showModal()});$('closeSettings').addEventListener('click',()=>$('settingsDialog').close());$('cancelSettings').addEventListener('click',()=>$('settingsDialog').close());$('settingsForm').addEventListener('submit',async e=>{e.preventDefault();const url=$('supabaseUrl').value.trim(),key=$('supabaseKey').value.trim();room=safeRoom($('roomCode').value);if(!/^https:\/\/.+/.test(url)||!key){alert('Introduce unha Project URL https:// e unha clave pública.');return}if(room.length<8){alert('Usa un código de mesa de polo menos 8 caracteres.');return}localStorage.setItem('dnda_url',url);localStorage.setItem('dnda_key',key);const u=new URL(location.href);u.searchParams.set('room',room);history.replaceState({},'',u);$('settingsDialog').close();await connect()});
-const query=new URLSearchParams(location.search).get('character');if(query){selected=query;mode('controller')}render();connect();
-})();</script></body></html>
+* { box-sizing:border-box }
+body {
+  margin:0;
+  background:radial-gradient(ellipse at top,#202a3d,#10141e 48%,#0b0e15);
+  color:var(--text);
+  font:14px Inter,system-ui,sans-serif;
+  min-height:100vh;
+}
+button,input,select,textarea { font:inherit }
+button { cursor:pointer }
+.topbar {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:14px;padding:16px 22px;border-bottom:1px solid #ffffff14;
+  background:#0b0e15e8;position:sticky;top:0;z-index:10;
+}
+.brand { display:flex;align-items:center;gap:12px }
+.brandmark {
+  display:grid;place-items:center;width:44px;height:44px;
+  border:1px solid var(--gold);border-radius:12px;
+  color:var(--gold2);font-size:24px;
+  background:linear-gradient(135deg,#59472a,#171b25);
+}
+.brand h1 { font:700 20px Cinzel,serif;margin:0;letter-spacing:1px }
+.brand small {
+  display:block;color:var(--muted);margin-top:3px;
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+}
+.status { display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px }
+.dot { width:8px;height:8px;border-radius:50%;background:#8892a5 }
+.dot.good { background:var(--green) }
+.dot.bad { background:var(--red) }
+.layout {
+  display:grid;grid-template-columns:225px minmax(0,1fr);
+  max-width:1600px;margin:auto;min-height:calc(100vh - 77px);
+}
+.sidebar { padding:18px 12px;border-right:1px solid #ffffff10;background:#0c1019 }
+.navlabel { font-size:10px;color:#77849a;letter-spacing:1.8px;padding:10px 12px }
+.navbtn {
+  display:flex;align-items:center;gap:12px;width:100%;padding:12px;
+  border:1px solid transparent;border-radius:10px;background:transparent;
+  color:#b9c2d1;text-align:left;margin:3px 0;
+}
+.navbtn:hover { background:#ffffff08;color:white }
+.navbtn.active {
+  background:linear-gradient(100deg,#d5ad6222,#d5ad6208);
+  border-color:#d5ad6245;color:var(--gold2);
+}
+.navbtn .ico { font-size:19px;width:24px;text-align:center }
+.sidebarcard {
+  margin:22px 4px 0;padding:14px;border:1px solid var(--line);
+  border-radius:12px;background:var(--panel);
+}
+.sidebarcard strong { font:600 12px Cinzel,serif;color:var(--gold2) }
+.sidebarcard p { font-size:12px;color:var(--muted);line-height:1.6 }
+main { padding:24px;min-width:0 }
+.page { display:none }
+.page.active { display:block }
+.pagehead { display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px }
+.eyebrow { color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700 }
+.pagehead h2 { font:700 clamp(23px,3vw,31px) Cinzel,serif;margin:7px 0 }
+.pagehead p { color:var(--muted);margin:0;line-height:1.6 }
+.btn {
+  border:1px solid var(--line);border-radius:8px;padding:10px 13px;
+  background:#222a3b;color:var(--text);
+}
+.btn:hover { border-color:var(--gold) }
+.btn.primary { background:linear-gradient(135deg,#c79b4f,#8f672e);border-color:#e3c17d;color:#17130d;font-weight:700 }
+.btn.danger { border-color:#a84d58;color:#ffaaaa;background:#a72d3b22 }
+.btn.small { padding:6px 9px;font-size:12px }
+.grid { display:grid;gap:16px }
+.grid.stats { grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px }
+.grid.two { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.card {
+  background:linear-gradient(145deg,#1a2030,#151a26);
+  border:1px solid var(--line);border-radius:14px;padding:18px;
+  box-shadow:0 12px 32px #0003;min-width:0;
+}
+.cardhead { display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px }
+.cardhead h3 { font:600 14px Cinzel,serif;margin:0;color:#f1e6cf }
+.cardhead span { font-size:11px;color:var(--muted) }
+.stat { display:flex;align-items:center;gap:12px }
+.staticon {
+  display:grid;place-items:center;width:43px;height:43px;border-radius:11px;
+  background:#d5ad6218;border:1px solid #d5ad6233;font-size:21px;
+}
+.stat strong { display:block;font:700 24px Cinzel,serif }
+.stat small { color:var(--muted);font-size:11px }
+.hero {
+  padding:25px;min-height:220px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;overflow:hidden;
+  background:radial-gradient(ellipse at 85% 20%,#7a633933,transparent 35%),linear-gradient(115deg,#252b3a,#171b27);
+  border:1px solid #75613f;border-radius:16px;margin-bottom:17px;
+}
+.hero h2 { font:700 clamp(23px,4vw,38px) Cinzel,serif;margin:9px 0 }
+.hero p { max-width:550px;line-height:1.7;color:#b7c0ce }
+.heroicon { font-size:80px }
+.badge {
+  display:inline-flex;align-items:center;gap:5px;padding:5px 8px;
+  border:1px solid #d5ad6240;border-radius:999px;color:var(--gold2);
+  font-size:10px;background:#d5ad6212;
+}
+label { display:block;color:#aeb8c9;font-size:12px;margin:12px 0 6px }
+input,select,textarea {
+  width:100%;border:1px solid #39445b;background:#0e1320;color:var(--text);
+  padding:10px 11px;border-radius:8px;min-width:0;
+}
+textarea { resize:vertical;min-height:85px }
+input::placeholder,textarea::placeholder { color:#68758a }
+.formrow { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px }
+.actions { display:flex;gap:8px;flex-wrap:wrap;margin-top:14px }
+.empty {
+  padding:22px;text-align:center;color:var(--muted);
+  border:1px dashed #39445b;border-radius:10px;line-height:1.6;
+}
+.entry { display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff10 }
+.entry:last-child { border-bottom:0 }
+.entry strong { display:block;margin-bottom:4px }
+.entry p { color:var(--muted);font-size:12px;line-height:1.5;margin:4px 0 }
+.bar { height:8px;border-radius:10px;background:#0b0f18;overflow:hidden;margin:8px 0 }
+.bar span { display:block;height:100%;background:linear-gradient(90deg,#a84d58,#ed8a7e);width:100% }
+.bar.xp span { background:linear-gradient(90deg,#a77b38,#efd18b) }
+.mapwrap { position:relative;border:1px solid #59664d;border-radius:13px;overflow:hidden;background:#17261e }
+.mapcanvas { display:block;width:100%;height:500px;cursor:grab;touch-action:none }
+.maptools { position:absolute;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap }
+.maptools .btn { background:#111a20e8 }
+.maplegend { display:flex;gap:12px;flex-wrap:wrap;padding:10px 12px;background:#101720;border-top:1px solid #ffffff14;color:#aeb8c9;font-size:11px }
+.notice { padding:12px 14px;border:1px solid #6b5835;background:#d5ad6210;border-radius:9px;color:#e5d2a9;line-height:1.6;font-size:12px;margin-bottom:14px }
+.notice.error { border-color:#8e4b51;background:#8e4b5118;color:#ffc1c1 }
+.notice.success { border-color:#3f7b67;background:#3f7b6718;color:#a7f0ce }
+.settingsnote { color:var(--muted);font-size:12px;line-height:1.6 }
+.turnnumber { font:700 35px Cinzel,serif;color:var(--gold2) }
+.playerchip { display:inline-flex;gap:7px;padding:8px 10px;background:#20283a;border:1px solid var(--line);border-radius:8px;margin:4px;font-size:12px }
+footer { text-align:center;color:#67748a;font-size:11px;padding:22px;border-top:1px solid #ffffff0c }
+@media(max-width:900px) {
+ .layout { grid-template-columns:1fr }
+ .sidebar { border-right:0;border-bottom:1px solid #ffffff10;padding:8px;display:flex;overflow:auto;gap:4px }
+ .navlabel,.sidebarcard { display:none }
+ .navbtn { width:auto;min-width:max-content;margin:0;padding:9px 12px }
+ .navbtn .ico { width:auto }
+ main { padding:17px }
+ .grid.stats { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:580px) {
+ .topbar { padding:12px }
+ .brand h1 { font-size:16px }
+ .brandmark { width:37px;height:37px }
+ main { padding:12px }
+ .grid.two { grid-template-columns:1fr }
+ .hero { padding:19px }
+ .heroicon { font-size:50px }
+ .formrow { grid-template-columns:1fr }
+ .mapcanvas { height:390px }
+ .pagehead { flex-direction:column }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brandmark">⚔</div>
+    <div><h1>D&D ATLAS</h1><small>Crónicas do Reino</small></div>
+  </div>
+  <div class="status"><span id="statusDot" class="dot"></span><span id="connectionStatus">Só neste dispositivo</span></div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="navlabel">Campaña</div>
+  <button class="navbtn active" data-page="dashboard"><span class="ico">⌂</span>Resumo</button>
+  <button class="navbtn" data-page="character"><span class="ico">♙</span>Personaxe</button>
+  <button class="navbtn" data-page="map"><span class="ico">🗺</span>Mapa do reino</button>
+  <button class="navbtn" data-page="quest"><span class="ico">📜</span>Aventura</button>
+  <button class="navbtn" data-page="inventory"><span class="ico">🎒</span>Inventario</button>
+  <button class="navbtn" data-page="party"><span class="ico">♟</span>Compañeiros</button>
+  <div class="navlabel">Multixogador</div>
+  <button class="navbtn" data-page="table"><span class="ico">⚔</span>Mesa compartida</button>
+  <button class="navbtn" data-page="settings"><span class="ico">⚙</span>Conexión web</button>
+  <div class="sidebarcard"><strong>✦ O teu códice</strong><p>As túas decisións escriben a historia. Garda a campaña e comparte a aventura co teu grupo.</p></div>
+</aside>
+
+<main>
+<section id="page-dashboard" class="page active">
+  <div class="hero">
+    <div><span class="badge">✦ CRÓNICA ACTIVA</span><h2>O destino agarda.</h2>
+    <p>Reúne o teu grupo, explora terras esquecidas e escribe unha lenda que perdure durante séculos.</p>
+    <button class="btn primary" onclick="openPage('character')">✚ Crear personaxe</button>
+    <button class="btn" onclick="openPage('map')">Explorar mapa →</button></div>
+    <div class="heroicon">🏰</div>
+  </div>
+  <div class="grid stats">
+    <div class="card stat"><div class="staticon">♙</div><div><strong id="statCharacter">0</strong><small>Personaxe</small></div></div>
+    <div class="card stat"><div class="staticon">📜</div><div><strong id="statQuest">0</strong><small>Misións</small></div></div>
+    <div class="card stat"><div class="staticon">🧭</div><div><strong id="statPlaces">0</strong><small>Lugares</small></div></div>
+    <div class="card stat"><div class="staticon">♟</div><div><strong id="statParty">1</strong><small>Membros do grupo</small></div></div>
+  </div>
+  <div class="grid two">
+    <div class="card"><div class="cardhead"><h3>📜 Crónica da campaña</h3><button class="btn small" onclick="openPage('quest')">Abrir</button></div><div id="dashboardQuest" class="empty">Crea unha misión para comezar.</div></div>
+    <div class="card"><div class="cardhead"><h3>🗡 Folla do aventureiro</h3><button class="btn small" onclick="openPage('character')">Editar</button></div><div id="dashboardCharacter" class="empty">Aínda non hai personaxe.</div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="cardhead"><h3>🕯 Últimos acontecementos</h3></div><div id="recentLog" class="empty">Non hai acontecementos rexistrados.</div></div>
+</section>
+
+<section id="page-character" class="page">
+  <div class="pagehead"><div><div class="eyebrow">O teu heroe</div><h2>Ficha do personaxe</h2><p>Configura o teu aventureiro e garda a súa identidade.</p></div></div>
+  <div class="grid two">
+    <div class="card">
+      <div class="cardhead"><h3>✦ Identidade</h3></div>
+      <label>Nome</label><input id="charName" placeholder="Ex. Aria Sombralúa" maxlength="60">
+      <div class="formrow"><div><label>Especie</label><select id="charRace"><option>Humano</option><option>Elfo</option><option>Enano</option><option>Mediano</option><option>Dracónido</option><option>Gnomo</option><option>Orco</option><option>Tiefling</option></select></div><div><label>Clase</label><select id="charClass"><option>Guerrero</option><option>Mago</option><option>Pícaro</option><option>Clérigo</option><option>Explorador</option><option>Bardo</option><option>Paladín</option><option>Druída</option><option>Feiticeiro</option><option>Bruxo</option><option>Monxe</option></select></div></div>
+      <div class="formrow"><div><label>Nivel</label><input id="charLevel" type="number" min="1" max="20" value="1"></div><div><label>Trasfondo</label><input id="charBackground" placeholder="Ex. Erudito"></div></div>
+      <label>Historia</label><textarea id="charBio" placeholder="De onde vén? Que busca?"></textarea>
+      <div class="actions"><button class="btn primary" onclick="saveCharacter()">Gardar ficha</button></div>
+    </div>
+    <div class="card">
+      <div class="cardhead"><h3>❤️ Estado e atributos</h3></div>
+      <div class="formrow"><div><label>PV máximos</label><input id="charHpMax" type="number" min="1" value="10"></div><div><label>PV actuais</label><input id="charHp" type="number" min="0" value="10"></div></div>
+      <label>Experiencia (PX)</label><input id="charXp" type="number" min="0" value="0">
+      <div class="bar"><span id="hpBar"></span></div><div class="bar xp"><span id="xpBar"></span></div>
+      <div class="formrow">
+        <div><label>Forza</label><input id="attrStr" type="number" value="10"></div>
+        <div><label>Destreza</label><input id="attrDex" type="number" value="10"></div>
+        <div><label>Constitución</label><input id="attrCon" type="number" value="10"></div>
+        <div><label>Intelixencia</label><input id="attrInt" type="number" value="10"></div>
+        <div><label>Sabedoría</label><input id="attrWis" type="number" value="10"></div>
+        <div><label>Carisma</label><input id="attrCha" type="number" value="10"></div>
+      </div>
+      <div class="actions"><button class="btn" onclick="changeHP(-1)">− 1 PV</button><button class="btn" onclick="changeHP(1)">+ 1 PV</button><button class="btn" onclick="window.print()">Imprimir ficha</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="page-map" class="page">
+  <div class="pagehead"><div><div class="eyebrow">Exploración</div><h2>Mapa do reino</h2><p>Arrastra para moverte, amplía e preme nos lugares para descubrir detalles.</p></div><span class="badge">🧭 MUNDO ABERTO</span></div>
+  <div class="notice">Mapa fantástico ilustrado xerado no navegador; non é un mapa xeográfico real.</div>
+  <div class="mapwrap">
+    <canvas id="worldMap" class="mapcanvas" aria-label="Mapa fantástico interactivo"></canvas>
+    <div class="maptools"><button class="btn small" onclick="zoomMap(1.2)">＋</button><button class="btn small" onclick="zoomMap(.83)">−</button><button class="btn small" onclick="resetMapView()">⌖ Centrar</button></div>
+  </div>
+  <div class="maplegend"><span>♜ Cidade</span><span>▲ Montañas</span><span>♣ Bosque</span><span>☠ Mazmorra</span><span>⚓ Porto</span><span>✦ Lugar propio</span></div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card"><div class="cardhead"><h3>📍 Lugar seleccionado</h3></div><div id="selectedPlace" class="empty">Preme nun marcador.</div></div>
+    <div class="card"><div class="cardhead"><h3>✚ Engadir localización</h3></div>
+      <label>Nome</label><input id="newPlaceName" placeholder="Torre dos Ecos">
+      <label>Tipo</label><select id="newPlaceType"><option value="city">Cidade</option><option value="forest">Bosque</option><option value="mountain">Montaña</option><option value="dungeon">Mazmorra</option><option value="port">Porto</option><option value="other">Outro</option></select>
+      <label>Descrición</label><textarea id="newPlaceDesc" placeholder="Que descubrirán os aventureiros?"></textarea>
+      <button class="btn primary" onclick="addMapPlace()">Engadir ao mapa</button>
+    </div>
+  </div>
+</section>
+
+<section id="page-quest" class="page">
+  <div class="pagehead"><div><div class="eyebrow">Narrativa</div><h2>Aventura e misións</h2><p>Organiza os obxectivos e os acontecementos da campaña.</p></div></div>
+  <div class="grid two">
+    <div class="card"><div class="cardhead"><h3>📜 Crear misión</h3></div>
+      <label>Título</label><input id="questTitle" placeholder="O segredo das ruínas">
+      <label>Localización</label><input id="questLocation" placeholder="Ruínas de Valnegro">
+      <label>Estado</label><select id="questStatus"><option>Activa</option><option>Pendente</option><option>Completada</option></select>
+      <label>Obxectivo</label><textarea id="questDescription" placeholder="Que debe facer o grupo?"></textarea>
+      <button class="btn primary" onclick="addQuest()">Gardar misión</button>
+    </div>
+    <div class="card"><div class="cardhead"><h3>🕯 Diario</h3></div><label>Que aconteceu?</label><textarea id="logText" placeholder="Describe o último acontecemento..."></textarea><button class="btn primary" onclick="addLog()">Engadir ao diario</button><div id="questLog" style="margin-top:12px"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="cardhead"><h3>📚 Misións da campaña</h3><span id="questCount">0 misións</span></div><div id="questList" class="empty">Aínda non hai misións.</div></div>
+</section>
+
+<section id="page-inventory" class="page">
+  <div class="pagehead"><div><div class="eyebrow">Equipo e tesouros</div><h2>Inventario</h2><p>Garda armas, pocións e tesouros.</p></div></div>
+  <div class="grid two">
+    <div class="card"><div class="cardhead"><h3>🎒 Engadir obxecto</h3></div><label>Nome</label><input id="itemName" placeholder="Poción de curación"><div class="formrow"><div><label>Cantidade</label><input id="itemQty" type="number" min="1" value="1"></div><div><label>Tipo</label><select id="itemType"><option>Obxecto</option><option>Arma</option><option>Armadura</option><option>Poción</option><option>Tesouro</option><option>Documento</option></select></div></div><label>Notas</label><input id="itemNotes" placeholder="Rareza, propiedades..."><button class="btn primary" onclick="addItem()">Engadir ao inventario</button></div>
+    <div class="card"><div class="cardhead"><h3>💰 Tesouro do grupo</h3></div><label>Ouro (moedas)</label><input id="gold" type="number" min="0" value="0"><button class="btn primary" onclick="saveGold()">Gardar ouro</button></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="cardhead"><h3>📦 Obxectos gardados</h3><span id="itemCount">0 obxectos</span></div><div id="itemList" class="empty">O inventario está baleiro.</div></div>
+</section>
+
+<section id="page-party" class="page">
+  <div class="pagehead"><div><div class="eyebrow">A confraría</div><h2>Compañeiros</h2><p>Rexistra aliados e personaxes non xogadores.</p></div></div>
+  <div class="grid two">
+    <div class="card"><div class="cardhead"><h3>♟ Engadir compañeiro</h3></div><label>Nome</label><input id="allyName" placeholder="Mira Luzdeaceiro"><div class="formrow"><div><label>Rol / clase</label><input id="allyRole" placeholder="Clériga, mercador..."></div><div><label>Relación</label><select id="allyRelation"><option>Compañeira</option><option>Aliado</option><option>Mentor</option><option>NPC</option><option>Rival</option></select></div></div><label>Notas</label><textarea id="allyNotes" placeholder="Historia, motivación..."></textarea><button class="btn primary" onclick="addAlly()">Engadir á confraría</button></div>
+    <div class="card"><div class="cardhead"><h3>🛡 Membros</h3></div><div id="allyList" class="empty">Aínda non hai compañeiros.</div></div>
+  </div>
+</section>
+
+<section id="page-table" class="page">
+  <div class="pagehead"><div><div class="eyebrow">Xogo en grupo</div><h2>Mesa compartida</h2><p>Comparte a campaña entre xogadores usando a mesma sala.</p></div><span class="badge">🌐 SUPABASE</span></div>
+  <div id="tableNotice" class="notice">Configura Supabase en «Conexión web» para sincronizar entre dispositivos.</div>
+  <div class="grid two">
+    <div class="card"><div class="cardhead"><h3>🚪 Sala da campaña</h3></div><label>Código da sala</label><input id="roomCode" placeholder="DRAGON27" maxlength="32"><label>O teu nome</label><input id="playerName" placeholder="Nome de xogador" maxlength="40"><div class="actions"><button class="btn primary" onclick="joinRoom()">Entrar na sala</button><button class="btn" onclick="leaveRoom()">Saír</button></div><div id="roomInfo" class="empty" style="margin-top:14px">Non estás nunha sala.</div></div>
+    <div class="card"><div class="cardhead"><h3>⚔ Quendas</h3><span id="turnRoomLabel">Sen sala</span></div><div class="turnnumber" id="turnNumber">1</div><div class="actions"><button class="btn" onclick="previousTurn()">← Anterior</button><button class="btn primary" onclick="nextTurn()">Seguinte →</button></div><label>Notas compartidas</label><textarea id="sharedNotes" placeholder="Estado actual do encontro..."></textarea><button class="btn primary" onclick="saveSharedNotes()">Gardar notas</button></div>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card"><div class="cardhead"><h3>♙ Xogadores</h3><button class="btn small" onclick="refreshRemote()">Actualizar</button></div><div id="playersList" class="empty">Entra nunha sala.</div></div>
+    <div class="card"><div class="cardhead"><h3>🔗 Invitación</h3></div><p class="settingsnote">Envía aos demais a ligazón da web e o código da sala.</p><label>Ligazón</label><input id="shareUrl" readonly><div class="actions"><button class="btn" onclick="copyShare()">Copiar ligazón</button><button class="btn" onclick="copyRoomCode()">Copiar código</button></div></div>
+  </div>
+</section>
+
+<section id="page-settings" class="page">
+  <div class="pagehead"><div><div class="eyebrow">Configuración</div><h2>Conexión web</h2><p>Conecta o teu proxecto existente de Supabase.</p></div></div>
+  <div class="notice">Usa só a chave publicable/anon. Nunca poñas unha chave secreta ou service_role no HTML.</div>
+  <div class="card"><div class="cardhead"><h3>🌐 Supabase</h3><span id="settingsStatus">Non configurado</span></div>
+    <label>Project URL</label><input id="supabaseUrl" placeholder="https://xxxxxxxx.supabase.co">
+    <label>Publishable key / anon public key</label><input id="supabaseKey" placeholder="sb_publishable_... ou clave anon pública">
+    <p class="settingsnote">Este código espera as funcións RPC <code>dnd_atlas_save_state(p_room_code, p_state)</code> e <code>dnd_atlas_get_state(p_room_code)</code>.</p>
+    <div class="actions"><button class="btn primary" onclick="saveSettings()">Gardar configuración</button><button class="btn" onclick="testConnection()">Probar conexión</button><button class="btn danger" onclick="disconnectSupabase()">Desconectar</button></div>
+    <div id="connectionMessage" style="margin-top:12px"></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="cardhead"><h3>💾 Copia de seguridade</h3></div><p class="settingsnote">Exporta a campaña para gardala ou movela a outro dispositivo.</p><div class="actions"><button class="btn" onclick="exportCampaign()">Exportar JSON</button><label class="btn" style="margin:0">Importar JSON<input id="importCampaignFile" type="file" accept="application/json,.json" style="display:none" onchange="importCampaign(event)"></label></div></div>
+</section>
+</main>
+</div>
+<footer>D&D Atlas · Crónicas do Reino · A túa campaña, as túas lendas.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const $ = id => document.getElementById(id);
+const DEFAULTS = {
+ character:null, quests:[], log:[], places:[], items:[], allies:[],
+ gold:0, room:"", player:"", turn:1, notes:"", positions:{}, characters:{}
+};
+let state = loadLocal();
+let supabase = null, pollTimer = null, applyingRemote = false;
+let saveQueue = Promise.resolve();
+let mapView = {scale:1,x:0,y:0}, selectedPlace = null, drag = null;
+
+function loadLocal() {
+ try { return {...DEFAULTS,...JSON.parse(localStorage.getItem("dnda_campaign_v2")||"{}")}; }
+ catch { return {...DEFAULTS}; }
+}
+function saveLocal() { localStorage.setItem("dnda_campaign_v2",JSON.stringify(state)); }
+function uid() { return "id-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8); }
+function esc(s) {
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function openPage(name) {
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));
+ document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ if(name==="map") drawMap();
+ if(name==="settings") loadSettingsForm();
+ if(name==="table") $("shareUrl").value=location.href.split("?")[0];
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.page)));
+function notify(id,text,type="") {
+ const el=$(id); if(!el)return;
+ el.className=type?"notice "+type:"";
+ el.textContent=text;
+}
+function num(id,min,max,fallback) {
+ const n=Number($(id).value);
+ return Number.isFinite(n)?Math.max(min,Math.min(max,n)):fallback;
+}
+function persist() {
+ saveLocal(); render();
+ if(supabase&&state.room&&!applyingRemote) pushRemote().catch(e=>setConnection(false,"Erro ao sincronizar"));
+}
+function readCharacter() {
+ return {
+  name:$("charName").value.trim(),race:$("charRace").value,className:$("charClass").value,
+  level:num("charLevel",1,20,1),background:$("charBackground").value.trim(),
+  bio:$("charBio").value.trim(),hpMax:num("charHpMax",1,999,10),
+  hp:num("charHp",0,999,10),xp:num("charXp",0,999999999,0),
+  attributes:{
+   str:num("attrStr",1,30,10),dex:num("attrDex",1,30,10),
+   con:num("attrCon",1,30,10),int:num("attrInt",1,30,10),
+   wis:num("attrWis",1,30,10),cha:num("attrCha",1,30,10)
+  }
+ };
+}
+function fillCharacter(c) {
+ if(!c)return;
+ const v={charName:c.name,charRace:c.race,charClass:c.className,charLevel:c.level,
+ charBackground:c.background,charBio:c.bio,charHpMax:c.hpMax,charHp:c.hp,charXp:c.xp,
+ attrStr:c.attributes?.str,attrDex:c.attributes?.dex,attrCon:c.attributes?.con,
+ attrInt:c.attributes?.int,attrWis:c.attributes?.wis,attrCha:c.attributes?.cha};
+ for(const [id,value] of Object.entries(v))if(value!==undefined&&$(id))$(id).value=value;
+}
+function saveCharacter() {
+ const c=readCharacter();
+ if(!c.name)return alert("Escribe o nome do personaxe.");
+ state.character=c;
+ if(state.player)state.characters[state.player]=c;
+ persist(); alert("Ficha gardada.");
+}
+function changeHP(delta) {
+ if(!state.character)return alert("Crea primeiro un personaxe.");
+ state.character.hp=Math.max(0,Math.min(state.character.hpMax,state.character.hp+delta));
+ fillCharacter(state.character);persist();
+}
+function addQuest() {
+ const title=$("questTitle").value.trim();
+ if(!title)return alert("Escribe o título da misión.");
+ state.quests.unshift({id:uid(),title,location:$("questLocation").value.trim(),
+ status:$("questStatus").value,description:$("questDescription").value.trim(),createdAt:new Date().toISOString()});
+ $("questTitle").value="";$("questLocation").value="";$("questDescription").value="";
+ persist();
+}
+function addLog() {
+ const text=$("logText").value.trim();
+ if(!text)return alert("Escribe un acontecemento.");
+ state.log.unshift({id:uid(),text,player:state.player||"Narrador",at:new Date().toISOString()});
+ $("logText").value="";persist();
+}
+function addMapPlace() {
+ const name=$("newPlaceName").value.trim();
+ if(!name)return alert("Escribe o nome do lugar.");
+ const p={id:uid(),name,type:$("newPlaceType").value,description:$("newPlaceDesc").value.trim(),
+ x:.12+Math.random()*.76,y:.12+Math.random()*.76};
+ state.places.push(p);selectedPlace=p;
+ $("newPlaceName").value="";$("newPlaceDesc").value="";
+ persist();drawMap();renderSelectedPlace();
+}
+function addItem() {
+ const name=$("itemName").value.trim();
+ if(!name)return alert("Escribe o nome do obxecto.");
+ state.items.push({id:uid(),name,qty:num("itemQty",1,999,1),type:$("itemType").value,notes:$("itemNotes").value.trim()});
+ $("itemName").value="";$("itemQty").value=1;$("itemNotes").value="";persist();
+}
+function saveGold() { state.gold=num("gold",0,999999999,0);persist(); }
+function addAlly() {
+ const name=$("allyName").value.trim();
+ if(!name)return alert("Escribe o nome do compañeiro.");
+ state.allies.push({id:uid(),name,role:$("allyRole").value.trim(),relation:$("allyRelation").value,notes:$("allyNotes").value.trim()});
+ ["allyName","allyRole","allyNotes"].forEach(id=>$(id).value="");persist();
+}
+function removeEntry(collection,id) {
+ if(!Array.isArray(state[collection]))return;
+ state[collection]=state[collection].filter(x=>x.id!==id);persist();
+}
+function renderEntries(id,arr,title,sub,collection) {
+ const el=$(id);
+ if(!arr.length){el.className="empty";el.textContent="Aínda non hai elementos.";return;}
+ el.className="";
+ el.innerHTML=arr.map(x=>`<div class="entry"><div><strong>${title(x)}</strong><p>${sub(x)}</p></div><button class="btn small danger" onclick="removeEntry('${collection}','${x.id}')">Eliminar</button></div>`).join("");
+}
+function render() {
+ const c=state.character;
+ $("statCharacter").textContent=c?1:0;
+ $("statQuest").textContent=state.quests.length;
+ $("statPlaces").textContent=state.places.length;
+ $("statParty").textContent=1+state.allies.length;
+ $("dashboardCharacter").className=c?"":"empty";
+ $("dashboardCharacter").innerHTML=c?
+ `<div class="entry"><div><strong>${esc(c.name)}</strong><p>${esc(c.race)} · ${esc(c.className)} · Nivel ${c.level}</p><p>❤️ ${c.hp}/${c.hpMax} PV · ✦ ${c.xp} PX</p></div></div>`:"Aínda non hai personaxe.";
+ const q=state.quests[0];
+ $("dashboardQuest").className=q?"":"empty";
+ $("dashboardQuest").innerHTML=q?`<strong>${esc(q.title)}</strong><p>${esc(q.location)} · ${esc(q.status)}</p><p>${esc(q.description)}</p>`:"Crea unha misión para comezar.";
+ $("recentLog").className=state.log.length?"":"empty";
+ $("recentLog").innerHTML=state.log.length?state.log.slice(0,4).map(l=>`<div class="entry"><div><strong>${esc(l.player||"Narrador")}</strong><p>${esc(l.text)}</p></div></div>`).join(""):"Non hai acontecementos rexistrados.";
+ renderEntries("questList",state.quests,x=>esc(x.title),x=>`${esc(x.location)} · ${esc(x.status)} — ${esc(x.description)}`,"quests");
+ $("questCount").textContent=state.quests.length+" misións";
+ renderEntries("questLog",state.log,x=>esc(x.player||"Narrador"),x=>esc(x.text),"log");
+ renderEntries("itemList",state.items,x=>`${esc(x.name)} × ${x.qty}`,x=>`${esc(x.type)} · ${esc(x.notes)}`,"items");
+ $("itemCount").textContent=state.items.length+" obxectos";
+ $("gold").value=state.gold||0;
+ renderEntries("allyList",state.allies,x=>esc(x.name),x=>`${esc(x.role)} · ${esc(x.relation)} — ${esc(x.notes)}`,"allies");
+ $("turnNumber").textContent=state.turn||1;$("turnRoomLabel").textContent=state.room||"Sen sala";
+ $("sharedNotes").value=state.notes||"";$("roomCode").value=state.room||"";$("playerName").value=state.player||"";
+ $("roomInfo").textContent=state.room?`Sala ${state.room} · Xogador: ${state.player}`:"Non estás nunha sala.";
+ $("shareUrl").value=location.href.split("?")[0];
+ if(c){$("hpBar").style.width=(100*c.hp/Math.max(1,c.hpMax))+"%";$("xpBar").style.width=(100*(c.xp%1000)/1000)+"%";}
+ renderPlayers();renderSelectedPlace();
+}
+function loadSettingsForm() {
+ $("supabaseUrl").value=localStorage.getItem("dnda_sb_url")||"";
+ $("supabaseKey").value=localStorage.getItem("dnda_sb_key")||"";
+}
+function setConnection(ok,text) {
+ $("statusDot").className="dot "+(ok?"good":"bad");
+ $("connectionStatus").textContent=text;$("settingsStatus").textContent=ok?"Conectado":"Non conectado";
+}
+function initSupabase() {
+ if(!window.supabase){setConnection(false,"Supabase JS non cargou");return false;}
+ const url=(localStorage.getItem("dnda_sb_url")||"").trim();
+ const key=(localStorage.getItem("dnda_sb_key")||"").trim();
+ if(!url||!key){supabase=null;setConnection(false,"Só neste dispositivo");return false;}
+ try{supabase=window.supabase.createClient(url,key);setConnection(true,"Supabase configurado");return true;}
+ catch(e){supabase=null;setConnection(false,"Configuración incorrecta");return false;}
+}
+function saveSettings() {
+ const url=$("supabaseUrl").value.trim().replace(/\/+$/,"");
+ const key=$("supabaseKey").value.trim();
+ if(!/^https:\/\/[a-zA-Z0-9.-]+$/.test(url)||!key)
+  return notify("connectionMessage","Revisa a URL e a chave pública.","error");
+ localStorage.setItem("dnda_sb_url",url);localStorage.setItem("dnda_sb_key",key);
+ initSupabase();
+ notify("connectionMessage","Configuración gardada neste navegador. Proba a conexión.","success");
+}
+async function testConnection() {
+ if(!initSupabase())return notify("connectionMessage","Introduce primeiro a URL e a clave pública.","error");
+ try {
+  const {error}=await supabase.rpc("dnd_atlas_get_state",{p_room_code:"TEST-CONNECTION"});
+  if(error)throw error;
+  notify("connectionMessage","A función RPC respondeu. A conexión básica funciona.","success");
+ } catch(e) {
+  notify("connectionMessage","Erro RPC: "+e.message+". Comproba que a función dnd_atlas_get_state exista.","error");
+  setConnection(false,"Erro RPC");
+ }
+}
+function disconnectSupabase() {
+ if(!confirm("Eliminar a configuración de Supabase deste navegador?"))return;
+ localStorage.removeItem("dnda_sb_url");localStorage.removeItem("dnda_sb_key");
+ if(pollTimer)clearInterval(pollTimer);
+ supabase=null;setConnection(false,"Só neste dispositivo");
+ notify("connectionMessage","Configuración eliminada.");
+}
+async function joinRoom() {
+ const room=$("roomCode").value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,"").slice(0,32);
+ const player=$("playerName").value.trim().slice(0,40);
+ if(!room||!player)return alert("Escribe o código da sala e o teu nome.");
+ state.room=room;state.player=player;
+ state.positions=state.positions||{};state.positions[player]=state.positions[player]||{x:.5,y:.5};
+ if(state.character)state.characters[player]=state.character;
+ saveLocal();render();
+ if(!initSupabase()) {
+  notify("tableNotice","Sala gardada localmente, pero aínda non hai conexión con Supabase.","error");return;
+ }
+ try {
+  await refreshRemote();
+  await pushRemote();
+  if(pollTimer)clearInterval(pollTimer);
+  pollTimer=setInterval(()=>refreshRemote().catch(()=>setConnection(false,"Erro de sincronización")),5000);
+  notify("tableNotice","Conectado á sala. A aplicación consulta cambios cada 5 segundos.","success");
+  setConnection(true,"Sala "+room);
+ } catch(e) {
+  notify("tableNotice","Non se puido conectar: "+e.message+". Comproba as funcións RPC e os permisos.","error");
+ }
+}
+function leaveRoom() {
+ if(pollTimer)clearInterval(pollTimer);pollTimer=null;
+ state.room="";state.player="";saveLocal();render();setConnection(!!supabase,"Sala pechada");
+ notify("tableNotice","Saíches da sala neste dispositivo.");
+}
+async function refreshRemote() {
+ if(!supabase||!state.room)return;
+ const room=state.room;
+ const {data,error}=await supabase.rpc("dnd_atlas_get_state",{p_room_code:room});
+ if(error)throw error;
+ if(!data)return;
+ const remote=typeof data==="string"?JSON.parse(data):data;
+ if(!remote||typeof remote!=="object"||room!==state.room)return;
+ applyingRemote=true;
+ try {
+  state={...DEFAULTS,...remote,room,player:state.player};
+  saveLocal();render();setConnection(true,"Sincronizado · "+room);
+ } finally {applyingRemote=false;}
+}
+async function pushRemote() {
+ if(!supabase||!state.room||applyingRemote)return;
+ const snapshot=JSON.parse(JSON.stringify(state));
+ saveQueue=saveQueue.then(async()=>{
+  const {error}=await supabase.rpc("dnd_atlas_save_state",{p_room_code:snapshot.room,p_state:snapshot});
+  if(error)throw error;
+  setConnection(true,"Sincronizado · "+snapshot.room);
+ });
+ return saveQueue;
+}
+function nextTurn(){state.turn=Math.max(1,Number(state.turn)||1)+1;persist();}
+function previousTurn(){state.turn=Math.max(1,(Number(state.turn)||1)-1);persist();}
+function saveSharedNotes(){state.notes=$("sharedNotes").value;persist();}
+function renderPlayers() {
+ const el=$("playersList"),names=Object.keys(state.positions||{});
+ if(state.player&&!names.includes(state.player))names.push(state.player);
+ if(!names.length){el.className="empty";el.textContent="Entra nunha sala.";return;}
+ el.className="";el.innerHTML=names.map(n=>`<span class="playerchip">♙ ${esc(n)} ${n===state.player?"(ti)":""}</span>`).join("");
+}
+function copyText(text) {
+ if(navigator.clipboard&&navigator.clipboard.writeText)
+  navigator.clipboard.writeText(text).then(()=>alert("Copiado."),()=>prompt("Copia o texto:",text));
+ else prompt("Copia o texto:",text);
+}
+function copyShare(){copyText($("shareUrl").value+(state.room?"?room="+encodeURIComponent(state.room):""));}
+function copyRoomCode(){if(!state.room)return alert("Entra nunha sala primeiro.");copyText(state.room);}
+function downloadBlob(blob,name) {
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function exportCampaign(){downloadBlob(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),"dnd-atlas-campaña.json");}
+function importCampaign(event) {
+ const file=event.target.files?.[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try {
+   const incoming=JSON.parse(reader.result);
+   if(!incoming||typeof incoming!=="object"||Array.isArray(incoming))throw Error();
+   state={...DEFAULTS,...incoming};saveLocal();render();
+   if(supabase&&state.room)pushRemote().catch(()=>alert("Importouse localmente, pero non se sincronizou."));
+   alert("Copia importada.");
+  } catch {alert("O ficheiro JSON non é válido.");}
+ };
+ reader.readAsText(file);event.target.value="";
+}
+
+/* MAPA FANTÁSTICO INTERACTIVO */
+const builtins=[
+ {id:"crown",name:"Coroa de Valoria",type:"city",x:.18,y:.42,description:"Capital do reino e sede da coroa."},
+ {id:"wood",name:"Bosque de Lúmen",type:"forest",x:.28,y:.25,description:"Un bosque antigo cheo de luces misteriosas."},
+ {id:"pass",name:"Picos do Norte",type:"mountain",x:.48,y:.18,description:"Montañas nevadas e fortalezas abandonadas."},
+ {id:"crypt",name:"Cripta dos Reis",type:"dungeon",x:.77,y:.43,description:"Unha mazmorra esquecida baixo o reino."},
+ {id:"port",name:"Porto Brétema",type:"port",x:.57,y:.72,description:"Porto comercial cheo de rumores."},
+ {id:"ruins",name:"Ruínas de Eld",type:"other",x:.38,y:.62,description:"Restos dunha civilización perdida."}
+];
+function drawMap() {
+ const canvas=$("worldMap");if(!canvas)return;
+ const rect=canvas.getBoundingClientRect();if(!rect.width)return;
+ const dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;
+ const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+ const w=rect.width,h=rect.height;
+ ctx.clearRect(0,0,w,h);
+ ctx.save();ctx.translate(mapView.x,mapView.y);ctx.scale(mapView.scale,mapView.scale);
+ const W=w/mapView.scale,H=h/mapView.scale;
+ const bg=ctx.createLinearGradient(0,0,W,H);
+ bg.addColorStop(0,"#203e37");bg.addColorStop(.5,"#34523c");bg.addColorStop(1,"#192e32");
+ ctx.fillStyle=bg;ctx.fillRect(-mapView.x/mapView.scale,-mapView.y/mapView.scale,W,H);
+ for(let i=0;i<32;i++) {
+  ctx.beginPath();let x=(i*137)%W,y=(i*83)%H;ctx.moveTo(x,y);
+  for(let j=0;j<7;j++){x+=Math.sin(i+j*1.7)*24+12;y+=Math.cos(i*.8+j)*15;ctx.lineTo(x,y);}
+  ctx.strokeStyle=i%3?"#a8b58b15":"#d8c48a22";ctx.lineWidth=1.2;ctx.stroke();
+ }
+ ctx.save();ctx.scale(W/900,H/500);
+ ctx.fillStyle="#1a3a4c";ctx.beginPath();ctx.moveTo(0,350);ctx.bezierCurveTo(130,300,120,430,260,410);ctx.bezierCurveTo(360,395,355,480,480,500);ctx.lineTo(0,500);ctx.closePath();ctx.fill();
+ ctx.fillStyle="#294d57";ctx.beginPath();ctx.moveTo(580,0);ctx.bezierCurveTo(550,95,700,90,670,190);ctx.bezierCurveTo(650,270,820,260,900,215);ctx.lineTo(900,0);ctx.closePath();ctx.fill();
+ function mountain(x,y,s=1) {
+  ctx.fillStyle="#293a37";ctx.beginPath();ctx.moveTo(x-20*s,y+18*s);ctx.lineTo(x,y-22*s);ctx.lineTo(x+22*s,y+18*s);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#aeb7a0";ctx.beginPath();ctx.moveTo(x,y-22*s);ctx.lineTo(x+5*s,y-4*s);ctx.lineTo(x+1*s,y+1*s);ctx.lineTo(x-5*s,y-3*s);ctx.closePath();ctx.fill();
+ }
+ for(let i=0;i<13;i++)mountain(300+i*23,95+Math.sin(i*.75)*22,.8+(i%3)*.2);
+ for(let i=0;i<9;i++)mountain(700+i*22,360+Math.cos(i*.7)*18,.7+(i%2)*.25);
+ function tree(x,y,s=1) {
+  ctx.fillStyle="#152f25";ctx.beginPath();ctx.moveTo(x,y-12*s);ctx.lineTo(x-9*s,y+7*s);ctx.lineTo(x+9*s,y+7*s);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(x,y-6*s);ctx.lineTo(x-11*s,y+14*s);ctx.lineTo(x+11*s,y+14*s);ctx.closePath();ctx.fill();
+ }
+ for(let i=0;i<34;i++)tree(75+(i*43)%205,75+(i*37)%165,.65+(i%4)*.12);
+ for(let i=0;i<28;i++)tree(510+(i*31)%155,270+(i*27)%150,.65+(i%3)*.15);
+ ctx.strokeStyle="#d8bd7b99";ctx.lineWidth=2;ctx.setLineDash([4,5]);
+ ctx.beginPath();ctx.moveTo(155,215);ctx.bezierCurveTo(230,170,255,260,370,215);ctx.bezierCurveTo(460,180,470,280,560,310);ctx.bezierCurveTo(660,340,720,260,780,220);ctx.stroke();ctx.setLineDash([]);
+ const icons={city:"♜",forest:"♣",mountain:"▲",dungeon:"☠",port:"⚓",other:"✦"};
+ for(const p of [...builtins,...state.places]) {
+  const x=p.x*900,y=p.y*500;
+  ctx.beginPath();ctx.arc(x,y,13,0,Math.PI*2);ctx.fillStyle="#0e1719cc";ctx.fill();ctx.strokeStyle="#d8bd7b";ctx.lineWidth=1.5;ctx.stroke();
+  ctx.fillStyle="#f0d79b";ctx.font="bold 15px serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(icons[p.type]||"✦",x,y);
+  ctx.font="12px sans-serif";ctx.textAlign="left";ctx.fillStyle="#f4eedb";ctx.shadowColor="#101713";ctx.shadowBlur=5;ctx.fillText(p.name,x+17,y+4);ctx.shadowBlur=0;
+ }
+ ctx.fillStyle="#e7d6a5";ctx.font="bold 13px serif";ctx.fillText("REINO DE ASTRAVAL",330,475);
+ ctx.restore();ctx.restore();
+}
+function zoomMap(f){mapView.scale=Math.max(.65,Math.min(3,mapView.scale*f));drawMap();}
+function resetMapView(){mapView={scale:1,x:0,y:0};drawMap();}
+function mapPoint(e){const r=$("worldMap").getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+$("worldMap").addEventListener("pointerdown",e=>{const p=mapPoint(e);drag={...p,ox:mapView.x,oy:mapView.y,moved:false};$("worldMap").setPointerCapture(e.pointerId);});
+$("worldMap").addEventListener("pointermove",e=>{
+ if(!drag)return;const p=mapPoint(e);
+ if(Math.abs(p.x-drag.x)+Math.abs(p.y-drag.y)>4)drag.moved=true;
+ if(drag.moved){mapView.x=drag.ox+p.x-drag.x;mapView.y=drag.oy+p.y-drag.y;drawMap();}
+});
+$("worldMap").addEventListener("pointerup",e=>{
+ if(drag&&!drag.moved) {
+  const p=mapPoint(e),x=(p.x-mapView.x)/mapView.scale/$("worldMap").getBoundingClientRect().width;
+  const y=(p.y-mapView.y)/mapView.scale/$("worldMap").getBoundingClientRect().height;
+  const all=[...builtins,...state.places];
+  const near=all.map(a=>({...a,d:Math.hypot(a.x-x,a.y-y)})).sort((a,b)=>a.d-b.d)[0];
+  if(near&&near.d<.09){selectedPlace=near;renderSelectedPlace();}
+ }
+ drag=null;
+});
+function renderSelectedPlace() {
+ const el=$("selectedPlace");
+ if(!selectedPlace){el.className="empty";el.textContent="Preme nun marcador.";return;}
+ el.className="";el.innerHTML=`<strong>${esc(selectedPlace.name)}</strong><p>${esc(selectedPlace.description||"Sen descrición.")}</p><span class="badge">${esc(selectedPlace.type)}</span>`;
+}
+window.addEventListener("resize",()=>{if($("page-map").classList.contains("active"))drawMap();});
+function startFromUrl() {
+ const room=new URLSearchParams(location.search).get("room");
+ if(room){$("roomCode").value=room;openPage("table");}
+}
+fillCharacter(state.character);
+loadSettingsForm();
+render();
+initSupabase();
+startFromUrl();
+</script>
+</body>
+</html>
