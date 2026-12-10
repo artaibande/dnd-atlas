@@ -253,8 +253,15 @@ function render() {
    el.innerHTML=`<div class="avatar">${c.emoji}</div>
     <div class="charinfo"><strong>${escapeHTML(c.name)} ${c.id===state.turn?"⚔":""}</strong>
     <small>Posición: ${c.x+1}, ${c.y+1} · ${c.id===state.turn?"É a súa quenda":"Agardando"}</small></div>
-    <button class="small" data-select="${c.id}">Seleccionar</button>`;
-   el.querySelector("button").onclick=()=>selectCharacter(c.id);
+         <button class="small" data-select="${c.id}">Seleccionar</button>
+     <button class="small danger" data-delete="${c.id}">🗑 Borrar</button>`;
+    el.querySelector('[data-select]').onclick=()=>selectCharacter(c.id);
+    el.querySelector('[data-delete]').onclick=()=>deleteCharacter(c.id);
+const del=document.createElement("button");
+del.className="small danger";
+del.textContent="🗑 Borrar";
+del.onclick=()=>deleteCharacter(c.id);
+el.appendChild(del);
    list.appendChild(el);
  });
  const select=$("selectedCharacter");
@@ -334,6 +341,31 @@ function addCharacter() {
  if(state.positions.length===1)state.turn=id;
  state.selected=id;
  render();saveState();
+}
+  function deleteCharacter(id) {
+  const c = currentCharacter(id);
+  if (!c) return;
+
+  if (state.positions.length <= 1) {
+    alert("Non podes borrar o último personaxe.");
+    return;
+  }
+
+  if (!confirm("Queres borrar a " + c.name + "?")) return;
+
+  state.positions = state.positions.filter(p => p.id !== id);
+
+  if (state.turn === id) {
+    state.turn = state.positions[0].id;
+  }
+
+  if (state.selected === id) {
+    state.selected = state.turn;
+  }
+
+  state.updatedAt = Date.now();
+  render();
+  saveState();
 }
 function showSection(which) {
  $("qrsSection").hidden=which!=="qrs";
