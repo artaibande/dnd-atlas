@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="gl">
 <head>
@@ -8,83 +7,52 @@
 <title>D&D Atlas — Taboleiro de campaña</title>
 <style>
 :root{--bg:#10120f;--panel:#1b201a;--panel2:#252b22;--gold:#d6b46b;--text:#f2ead9;--muted:#aaa995;--line:#454a38;--red:#a64b40;--green:#779b68}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#293025,#10120f 65%);color:var(--text);font-family:system-ui,Segoe UI,sans-serif;min-height:100vh}
-header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#11140feF}
-h1{font-size:clamp(21px,4vw,30px);margin:0;color:var(--gold)}
-h2{font-size:18px;margin:0 0 12px}
-p{line-height:1.5}
-button,input,select{font:inherit}
-button{border:1px solid #6c6244;background:#34382b;color:var(--text);padding:10px 13px;border-radius:9px;cursor:pointer;font-weight:650}
-button:hover{filter:brightness(1.18)}
-button:disabled{opacity:.35;cursor:not-allowed}
-.primary{background:#806535;color:#fff5dc}
-.danger{background:#632f2a;border-color:#985047}
-.small{font-size:13px;padding:7px 10px}
-main{max-width:1400px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.85fr);gap:16px}
-.panel{background:linear-gradient(145deg,#20251e,#171a16);border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0;box-shadow:0 10px 25px #0002}
-.wide{grid-column:1/-1}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
-.status{font-size:13px;color:var(--muted);padding:9px 11px;background:#11140f;border-radius:8px;overflow-wrap:anywhere}
-.status.ok{color:#a9d39b}.status.bad{color:#ffb0a3}
-#board{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;background:#0d100d;padding:6px;border:1px solid #4d513e;border-radius:10px;touch-action:manipulation}
-.tile{aspect-ratio:1;min-width:0;position:relative;border:1px solid #444b37;border-radius:3px;background:linear-gradient(145deg,#3b4934,#273326);display:flex;align-items:center;justify-content:center;padding:0;font-size:clamp(12px,2.1vw,24px)}
-.tile:nth-child(6n+1),.tile:nth-child(6n+2){background:linear-gradient(145deg,#474437,#302f25)}
-.tile.wall{background:#3b3933;border-color:#625c4c}
-.tile.selected{outline:2px solid var(--gold);outline-offset:-3px}
-.tile span{filter:drop-shadow(0 2px 2px #000);z-index:1}
-.tile small{position:absolute;right:2px;bottom:0;color:#ddd;font-size:8px}
-.character-list{display:grid;gap:8px}
-.character{display:flex;align-items:center;gap:10px;padding:10px;background:#11140f;border:1px solid var(--line);border-radius:10px}
-.character.active{border-color:var(--gold);background:#30291c}
-.avatar{font-size:27px;width:38px;text-align:center}
-.charinfo{flex:1;min-width:0}
-.charinfo strong,.charinfo small{display:block;overflow-wrap:anywhere}
-.charinfo small{color:var(--muted)}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block}
-label{display:block;font-size:13px;color:var(--muted);margin:9px 0 5px}
-input,select{width:100%;padding:10px;background:#10130f;color:var(--text);border:1px solid var(--line);border-radius:8px}
-.fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-hr{border:0;border-top:1px solid var(--line);margin:15px 0}
-#controller{display:none;max-width:520px;margin:20px auto;padding:16px}
-.controller-card{text-align:center}
-#mobileTurn{padding:12px;border-radius:9px;background:#292b20;margin:12px 0;font-weight:700}
-#dpad{display:grid;grid-template-columns:repeat(3,76px);grid-template-rows:repeat(3,66px);gap:7px;justify-content:center;margin:20px auto}
-#dpad button{font-size:25px;padding:0}
-#qrOutput{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}
-.qr-card{text-align:center;background:#f8f5ec;color:#24251f;padding:12px;border-radius:10px;overflow-wrap:anywhere}
-.qr-card canvas,.qr-card img{display:block;margin:10px auto;max-width:100%}
-.qr-card button{margin:4px}
-#connectionDetails{display:none}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#293025,#10120f 65%);color:var(--text);font-family:system-ui,Segoe UI,sans-serif;min-height:100vh}
+header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#11140fef;position:sticky;top:0;z-index:5}
+h1{font-size:clamp(21px,4vw,30px);margin:0;color:var(--gold)}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:14px 0 7px}p{line-height:1.5}
+button,input,select,textarea{font:inherit}button{border:1px solid #6c6244;background:#34382b;color:var(--text);padding:10px 13px;border-radius:9px;cursor:pointer;font-weight:650}button:hover{filter:brightness(1.18)}button:disabled{opacity:.35;cursor:not-allowed}.primary{background:#806535;color:#fff5dc}.danger{background:#632f2a;border-color:#985047}.small{font-size:13px;padding:7px 10px}
+main{max-width:1500px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.85fr);gap:16px}.panel{background:linear-gradient(145deg,#20251e,#171a16);border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0;box-shadow:0 10px 25px #0002}.wide{grid-column:1/-1}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.status{font-size:13px;color:var(--muted);padding:9px 11px;background:#11140f;border-radius:8px;overflow-wrap:anywhere}.status.ok{color:#a9d39b}.status.bad{color:#ffb0a3}
+#board{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;background:#0d100d;padding:6px;border:1px solid #4d513e;border-radius:10px;touch-action:manipulation}.tile{aspect-ratio:1;min-width:0;position:relative;border:1px solid #444b37;border-radius:3px;background:linear-gradient(145deg,#3b4934,#273326);display:flex;align-items:center;justify-content:center;padding:0;font-size:clamp(12px,2.1vw,24px)}.tile:nth-child(6n+1),.tile:nth-child(6n+2){background:linear-gradient(145deg,#474437,#302f25)}.tile.wall{background:#3b3933;border-color:#625c4c}.tile.selected{outline:2px solid var(--gold);outline-offset:-3px}.tile span{filter:drop-shadow(0 2px 2px #000);z-index:1}.tile small{position:absolute;right:2px;bottom:0;color:#ddd;font-size:8px}.character-list{display:grid;gap:8px}.character{display:flex;align-items:center;gap:10px;padding:10px;background:#11140f;border:1px solid var(--line);border-radius:10px}.character.active{border-color:var(--gold);background:#30291c}.avatar{font-size:27px;width:38px;text-align:center}.charinfo{flex:1;min-width:0}.charinfo strong,.charinfo small{display:block;overflow-wrap:anywhere}.charinfo small{color:var(--muted)}
+label{display:block;font-size:13px;color:var(--muted);margin:9px 0 5px}input,select,textarea{width:100%;padding:10px;background:#10130f;color:var(--text);border:1px solid var(--line);border-radius:8px}textarea{min-height:90px;resize:vertical}.fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fieldrow.three{grid-template-columns:repeat(3,minmax(0,1fr))}hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+#controller{display:none;max-width:520px;margin:20px auto;padding:16px}.controller-card{text-align:center}#mobileTurn{padding:12px;border-radius:9px;background:#292b20;margin:12px 0;font-weight:700}#dpad{display:grid;grid-template-columns:repeat(3,76px);grid-template-rows:repeat(3,66px);gap:7px;justify-content:center;margin:20px auto}#dpad button{font-size:25px;padding:0}
+#qrOutput{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}.qr-card{text-align:center;background:#f8f5ec;color:#24251f;padding:12px;border-radius:10px;overflow-wrap:anywhere}.qr-card canvas,.qr-card img{display:block;margin:10px auto;max-width:100%}.qr-card button{margin:4px}#connectionDetails{display:none}
+.navtabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.navtabs button[aria-current="page"]{border-color:var(--gold);background:#554426}.section{display:none}.section.active{display:block}.statgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.statbox{background:#11140f;border:1px solid var(--line);border-radius:9px;padding:10px;text-align:center}.statbox strong{display:block;font-size:22px;color:var(--gold)}.statbox small{color:var(--muted)}.mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.itemrow{display:flex;gap:8px;align-items:center;margin:6px 0}.itemrow input{flex:1}.itemrow button{flex-shrink:0}.quest{border:1px solid var(--line);border-radius:9px;padding:10px;margin:8px 0;background:#11140f}.quest.done{opacity:.65}.pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#33372a;color:#e8d8ae;font-size:12px}.hint{font-size:12px;color:var(--muted)}.hidden{display:none!important}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-@media(max-width:800px){main{grid-template-columns:1fr;padding:10px}.wide{grid-column:auto}header{padding:14px}.tile small{display:none}}
-@media(max-width:390px){#dpad{grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,60px)}.panel{padding:12px}}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:10px}.wide{grid-column:auto}header{padding:14px;position:static}.tile small{display:none}.fieldrow.three{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){#dpad{grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,60px)}.panel{padding:12px}.fieldrow,.fieldrow.three{grid-template-columns:1fr}}
+@media print{body{background:white;color:#111}header,footer,.noprint,button,.toolbar,.navtabs{display:none!important}#main{display:block!important;padding:0;margin:0;max-width:none}#main>section:not(#sheetsSection){display:none!important}#sheetsSection{display:block!important}.panel{box-shadow:none;background:white;color:#111;border:0}.section{display:none!important}#sheetsSection{display:block!important}#printSheet{display:block!important}.print-sheet{color:#111;background:white;padding:12px}.print-sheet h1,.print-sheet h2,.print-sheet h3{color:#222}.print-sheet .statbox{background:#f4f0e5;color:#111;border-color:#aaa}.print-sheet input,.print-sheet textarea{border:0;background:white;color:#111;padding:2px}.print-sheet .hint{color:#333}}
 </style>
 </head>
 <body>
-<header>
+<header class="noprint">
   <h1>⚔ D&D Atlas</h1>
   <div class="toolbar" style="margin:0">
     <button onclick="showSection('map')">🗺 Mapa</button>
     <button onclick="showSection('characters')">🧙 Personaxes</button>
+    <button onclick="showSection('sheets')">📜 Fichas</button>
+    <button onclick="showSection('campaign')">📖 Campaña</button>
     <button onclick="showSection('qrs')">▦ Códigos QR</button>
     <button onclick="showSection('connection')">⚙ Conexión</button>
   </div>
 </header>
-
 <main id="main">
-  <section class="panel">
+  <section class="panel" id="mapPanel">
     <h2>🗺 Taboleiro de campaña</h2>
     <div class="status" id="status">Modo local: configura Supabase para sincronizar os dispositivos.</div>
     <div class="toolbar">
       <button onclick="centerSelected()">◎ Ir ao personaxe</button>
       <button onclick="nextTurn()" class="primary">⏭ PASAR QUENDA</button>
       <button onclick="addCharacter()">＋ Crear personaxe</button>
+      <button onclick="addCreature()">🐉 Engadir criatura</button>
     </div>
     <div id="board" aria-label="Mapa de xogo"></div>
-    <p style="color:var(--muted);font-size:12px">Preme unha casiña para seleccionar o destino do personaxe seleccionado. Tamén podes usar as frechas do teclado.</p>
+    <p class="hint">Preme unha casiña para mover o personaxe seleccionado cando sexa a súa quenda. Tamén podes usar as frechas do teclado. As zonas grises son obstáculos.</p>
+    <div class="mini-grid">
+      <div class="statbox"><small>Quenda actual</small><strong id="mapTurn">—</strong></div>
+      <div class="statbox"><small>Personaxes / criaturas</small><strong id="mapCount">0</strong></div>
+      <div class="statbox"><small>Sala</small><strong id="roomBadge">mesa-demo</strong></div>
+    </div>
   </section>
-
   <section class="panel" id="characterPanel">
     <h2>🛡 Grupo de aventureiros</h2>
     <div id="turnLabel" class="status"></div>
@@ -94,492 +62,156 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <label for="selectedCharacter">Controlar personaxe</label>
     <select id="selectedCharacter" onchange="selectCharacter(this.value)"></select>
     <div class="toolbar">
-      <button onclick="move(-1,0)">←</button>
-      <button onclick="move(0,-1)">↑</button>
-      <button onclick="move(0,1)">↓</button>
-      <button onclick="move(1,0)">→</button>
+      <button onclick="move(-1,0)">←</button><button onclick="move(0,-1)">↑</button><button onclick="move(0,1)">↓</button><button onclick="move(1,0)">→</button>
+      <button class="small" onclick="openSheet(state.selected)">📜 Abrir ficha</button>
     </div>
     <div class="status" id="moveStatus">Selecciona un personaxe.</div>
   </section>
-
-  <section class="panel wide" id="qrsSection" hidden>
-    <h2>▦ Mandos móbiles por QR</h2>
-    <p>Imprime un código por personaxe. Ao escanealo, o móbil abrirá o mando individual desa figura.</p>
-    <div class="toolbar">
-      <button class="primary" onclick="generateQRs()">Xerar códigos QR</button>
-      <button onclick="window.print()">🖨 Imprimir</button>
-    </div>
-    <div id="qrOutput"></div>
+  <section class="panel wide section" id="sheetsSection">
+    <h2>📜 Ficha de personaxe</h2>
+    <p class="hint">Os campos gárdanse dentro do estado da campaña. Escolle regras por personaxe: 5e 2014 ou revisión 2024. Os cálculos mostrados son auxiliares; comproba as regras da túa edición para casos especiais.</p>
+    <label for="sheetCharacter">Personaxe</label><select id="sheetCharacter" onchange="openSheet(this.value)"></select>
+    <div id="sheetContent"></div>
+    <div class="toolbar noprint"><button class="primary" onclick="saveSheetFromForm()">💾 Gardar ficha</button><button onclick="printSheet()">🖨 Imprimir / Gardar PDF</button></div>
+    <div id="printSheet" class="print-sheet hidden"></div>
   </section>
-
-  <section class="panel wide" id="connectionSection" hidden>
-    <h2>⚙ Conexión con Supabase</h2>
-    <p>Introduce a URL do teu proxecto e a clave pública (anon/publishable). Non uses unha clave secreta de administrador.</p>
-    <label for="sbUrl">URL do proxecto Supabase</label>
-    <input id="sbUrl" placeholder="https://o-teu-proxecto.supabase.co">
-    <label for="sbKey">Clave pública (anon / publishable)</label>
-    <input id="sbKey" placeholder="Clave pública de Supabase" autocomplete="off">
-    <label for="roomCode">Código privado da sala</label>
-    <input id="roomCode" value="mesa-demo" maxlength="48">
-    <div class="toolbar">
-      <button class="primary" onclick="connectSupabase()">Conectar</button>
-      <button onclick="disconnectSupabase()">Desconectar</button>
-      <button onclick="saveCredentials()">Gardar configuración</button>
+  <section class="panel wide section" id="campaignSection">
+    <div class="navtabs noprint">
+      <button id="tabQuests" aria-current="page" onclick="campaignTab('quests')">🧭 Misións</button>
+      <button id="tabJournal" onclick="campaignTab('journal')">📖 Diario</button>
+      <button id="tabEncounters" onclick="campaignTab('encounters')">⚔ Encontros</button>
     </div>
+    <div id="questsPane">
+      <h2>🧭 Misións da campaña</h2>
+      <div class="fieldrow"><div><label for="questTitle">Nome da misión</label><input id="questTitle" placeholder="Ex.: O segredo da torre"></div><div><label for="questStatus">Estado</label><select id="questStatus"><option value="active">Activa</option><option value="done">Completada</option></select></div></div>
+      <label for="questDesc">Descrición / obxectivo</label><textarea id="questDesc" placeholder="Que deben descubrir ou conseguir?"></textarea>
+      <div class="toolbar noprint"><button class="primary" onclick="addQuest()">＋ Engadir misión</button></div>
+      <div id="questList"></div>
+    </div>
+    <div id="journalPane" class="hidden">
+      <h2>📖 Diario da campaña</h2><label for="journalText">Notas do director e resumo da sesión</label><textarea id="journalText" rows="8" placeholder="Escribe aquí o que aconteceu, pistas, lugares e personaxes..."></textarea><div class="toolbar noprint"><button class="primary" onclick="saveJournal()">💾 Gardar diario</button></div>
+    </div>
+    <div id="encountersPane" class="hidden">
+      <h2>⚔ Encontros e iniciativa</h2><p class="hint">Podes ordenar os participantes manualmente; non se xeran tiradas de dados.</p>
+      <div class="fieldrow"><div><label for="encounterName">Nome do encontro</label><input id="encounterName" placeholder="Ex.: Emboscada no bosque"></div><div><label for="encounterNotes">Notas</label><input id="encounterNotes" placeholder="Condicións, obxectivo..."></div></div>
+      <div class="toolbar noprint"><button class="primary" onclick="saveEncounter()">Gardar encontro actual</button><button onclick="clearEncounter()">Limpar orde</button></div><div id="encounterList"></div>
+    </div>
+  </section>
+  <section class="panel wide section" id="qrsSection">
+    <h2>▦ Mandos móbiles por QR</h2><p>Imprime un código por personaxe. Ao escanealo, o móbil abrirá o mando individual desa figura.</p>
+    <div class="toolbar noprint"><button class="primary" onclick="generateQRs()">Xerar códigos QR</button><button onclick="window.print()">🖨 Imprimir</button></div><div id="qrOutput"></div>
+  </section>
+  <section class="panel wide section" id="connectionSection">
+    <h2>⚙ Conexión con Supabase</h2><p>Introduce a URL do teu proxecto e a clave pública (anon/publishable). Non uses unha clave secreta de administrador.</p>
+    <label for="sbUrl">URL do proxecto Supabase</label><input id="sbUrl" placeholder="https://o-teu-proxecto.supabase.co">
+    <label for="sbKey">Clave pública (anon / publishable)</label><input id="sbKey" placeholder="Clave pública de Supabase" autocomplete="off">
+    <label for="roomCode">Código privado da sala</label><input id="roomCode" value="mesa-demo" maxlength="48">
+    <div class="toolbar"><button class="primary" onclick="connectSupabase()">Conectar</button><button onclick="disconnectSupabase()">Desconectar</button><button onclick="saveCredentials()">Gardar configuración</button></div>
     <div class="status" id="connectionStatus">Aínda non se comprobou a conexión.</div>
-    <p style="font-size:13px;color:var(--muted)">A base de datos debe ter a táboa game_rooms e as funcións RPC dnd_atlas_get_state e dnd_atlas_save_state que xa configuraches.</p>
+    <p class="hint">Mantén a táboa <code>game_rooms</code> e as funcións RPC <code>dnd_atlas_get_state</code> e <code>dnd_atlas_save_state</code> xa configuradas.</p>
   </section>
 </main>
-
 <section id="controller" class="panel">
-  <div class="controller-card">
-    <h1>⚔ D&D Atlas</h1>
-    <h2 id="mobileCharacter">Mando do personaxe</h2>
-    <div id="mobileTurn">Comprobando a quenda…</div>
-    <div id="mobileStatus" class="status">Conectando co taboleiro…</div>
-    <div id="dpad">
-      <span></span><button onclick="move(0,-1)">↑</button><span></span>
-      <button onclick="move(-1,0)">←</button><button disabled>⚔</button><button onclick="move(1,0)">→</button>
-      <span></span><button onclick="move(0,1)">↓</button><span></span>
-    </div>
-    <button class="primary" style="width:100%;padding:15px" onclick="nextTurn()">⏭ PASAR QUENDA</button>
-    <p style="font-size:12px;color:var(--muted)">Só poderás mover o teu personaxe durante a súa quenda.</p>
+  <div class="controller-card"><h1>⚔ D&D Atlas</h1><h2 id="mobileCharacter">Mando do personaxe</h2><div id="mobileTurn">Comprobando a quenda…</div><div id="mobileStatus" class="status">Conectando co taboleiro…</div>
+    <div id="dpad"><span></span><button onclick="move(0,-1)">↑</button><span></span><button onclick="move(-1,0)">←</button><button disabled>⚔</button><button onclick="move(1,0)">→</button><span></span><button onclick="move(0,1)">↓</button><span></span></div>
+    <button class="primary" style="width:100%;padding:15px" onclick="nextTurn()">⏭ PASAR QUENDA</button><button style="width:100%;margin-top:8px" onclick="openMobileSheet()">📜 Ver a miña ficha</button>
+    <p class="hint">Só poderás mover o teu personaxe durante a súa quenda.</p><div id="mobileSheet" class="hidden"></div>
   </div>
 </section>
-
 <footer>D&D Atlas · Taboleiro privado de campaña</footer>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 "use strict";
-
-const $ = id => document.getElementById(id);
-const defaultCharacters = [
- {id:"ar",name:"Aria",emoji:"🧝",x:2,y:2},
- {id:"bo",name:"Borin",emoji:"🛡️",x:4,y:4},
- {id:"ly",name:"Lyra",emoji:"🏹",x:8,y:3},
- {id:"th",name:"Thom",emoji:"🧙",x:9,y:6}
+const $=id=>document.getElementById(id);
+const defaultCharacters=[
+ {id:"ar",name:"Aria",emoji:"🧝",x:2,y:2,type:"Heroe"},
+ {id:"bo",name:"Borin",emoji:"🛡️",x:4,y:4,type:"Heroe"},
+ {id:"ly",name:"Lyra",emoji:"🏹",x:8,y:3,type:"Heroe"},
+ {id:"th",name:"Thom",emoji:"🧙",x:9,y:6,type:"Heroe"}
 ];
-
-let state = {
- positions: defaultCharacters,
- turn:"ar",
- selected:"ar",
- updatedAt:0
-};
-let client = null;
-let pollTimer = null;
-let applyingRemote = false;
-let controllerId = null;
-let room = "mesa-demo";
-let saveQueue = Promise.resolve();
-let lastRemoteAt = 0;
-
-const params = new URLSearchParams(location.search);
-const isController = params.get("mode")==="controller" || !!params.get("character");
-if (isController) {
- controllerId = params.get("character");
- room = params.get("room") || "mesa-demo";
- if(params.get("sburl")) localStorage.setItem("dnd_sb_url",params.get("sburl"));
- if(params.get("sbkey")) localStorage.setItem("dnd_sb_key",params.get("sbkey"));
-}
-
-function setStatus(message, type="") {
- const el = $("status");
- if(el){el.textContent=message;el.className="status "+type;}
- const con = $("connectionStatus");
- if(con){con.textContent=message;con.className="status "+type;}
- const mobile = $("mobileStatus");
- if(mobile){mobile.textContent=message;mobile.className="status "+type;}
-}
-
-function currentCharacter(id) {
- return state.positions.find(c=>c.id===id);
-}
-function currentTurnCharacter() {
- return currentCharacter(state.turn);
-}
-function isMyTurn() {
- return !!controllerId && state.turn===controllerId;
-}
-function canMove(id) {
- return !!id && state.turn===id;
-}
-
-function render() {
- const board=$("board");
- if(!board)return;
- board.innerHTML="";
- for(let y=0;y<8;y++) {
-   for(let x=0;x<12;x++) {
-     const tile=document.createElement("button");
-     tile.className="tile";
-     tile.title=`Columna ${x+1}, fila ${y+1}`;
-     const wall=((x===5 && y>1 && y<6)||(x===6 && y===4));
-     if(wall)tile.classList.add("wall");
-     const c=state.positions.find(p=>p.x===x&&p.y===y);
-     if(c) {
-       tile.innerHTML="<span>"+c.emoji+"</span><small>"+escapeHTML(c.name)+"</small>";
-       tile.title=c.name;
-       if(c.id===state.selected)tile.classList.add("selected");
-     }
-     tile.onclick=()=> {
-       if(wall)return;
-       if(c) {
-         state.selected=c.id;
-         $("selectedCharacter").value=c.id;
-         render();
-         return;
-       }
-       if(canMove(state.selected)) {
-         const selected=currentCharacter(state.selected);
-         if(selected && !state.positions.some(p=>p.x===x&&p.y===y)) {
-           selected.x=x;selected.y=y;
-           saveState();
-         }
-       } else {
-         $("moveStatus").textContent="Só se pode mover o personaxe ao que lle toca a quenda.";
-       }
-     };
-     board.appendChild(tile);
-   }
+function newSheet(){return {rules:"2024",className:"Aventureiro",species:"Humano",background:"",level:1,xp:0,alignment:"",ac:10,hp:10,maxHp:10,tempHp:0,speed:30,proficiency:2,abilities:{str:10,dex:10,con:10,int:10,wis:10,cha:10},skills:"",savingThrows:"",equipment:"",weapons:"",armor:"",features:"",spellcasting:"",spells:"",slots:"",conditions:"",notes:""}}
+function normalizeCharacter(c){if(!c.sheet)c.sheet=newSheet();if(!c.type)c.type="Heroe";if(!Number.isFinite(c.sheet.hp))c.sheet.hp=10;if(!Number.isFinite(c.sheet.maxHp))c.sheet.maxHp=c.sheet.hp;return c}
+let state={positions:defaultCharacters.map(c=>normalizeCharacter(c)),turn:"ar",selected:"ar",updatedAt:0,quests:[],journal:"",encounter:{name:"",notes:"",order:[]}};
+let client=null,pollTimer=null,applyingRemote=false,controllerId=null,room="mesa-demo",saveQueue=Promise.resolve(),lastRemoteAt=0;
+const params=new URLSearchParams(location.search);
+const isController=params.get("mode")==="controller"||!!params.get("character");
+if(isController){controllerId=params.get("character");room=params.get("room")||"mesa-demo";if(params.get("sburl"))localStorage.setItem("dnd_sb_url",params.get("sburl"));if(params.get("sbkey"))localStorage.setItem("dnd_sb_key",params.get("sbkey"));}
+function setStatus(message,type=""){const el=$("status");if(el){el.textContent=message;el.className="status "+type;}const con=$("connectionStatus");if(con){con.textContent=message;con.className="status "+type;}const mobile=$("mobileStatus");if(mobile){mobile.textContent=message;mobile.className="status "+type;}}
+function currentCharacter(id){return state.positions.find(c=>c.id===id)}
+function currentTurnCharacter(){return currentCharacter(state.turn)}
+function isMyTurn(){return !!controllerId&&state.turn===controllerId}
+function canMove(id){return !!id&&state.turn===id}
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
+function modifier(score){return Math.floor(((Number(score)||10)-10)/2)}
+function fmtMod(score){const n=modifier(score);return (n>=0?"+":"")+n}
+function render(){
+ const board=$("board");if(board){board.innerHTML="";
+ for(let y=0;y<8;y++)for(let x=0;x<12;x++){const tile=document.createElement("button");tile.className="tile";tile.title=`Columna ${x+1}, fila ${y+1}`;const wall=((x===5&&y>1&&y<6)||(x===6&&y===4));if(wall)tile.classList.add("wall");const c=state.positions.find(p=>p.x===x&&p.y===y);
+ if(c){tile.innerHTML="<span>"+escapeHTML(c.emoji)+"</span><small>"+escapeHTML(c.name)+"</small>";tile.title=c.name;if(c.id===state.selected)tile.classList.add("selected");}
+ tile.onclick=()=>{if(wall)return;if(c){state.selected=c.id;const sel=$("selectedCharacter");if(sel)sel.value=c.id;render();return;}if(canMove(state.selected)){const selected=currentCharacter(state.selected);if(selected&&!state.positions.some(p=>p.x===x&&p.y===y)){selected.x=x;selected.y=y;saveState();}}else $("moveStatus").textContent="Só se pode mover o personaxe ao que lle toca a quenda.";};board.appendChild(tile);}
  }
- const list=$("characterList");
- list.innerHTML="";
- state.positions.forEach(c=>{
-   const el=document.createElement("div");
-   el.className="character"+(c.id===state.turn?" active":"");
-   el.innerHTML=`<div class="avatar">${c.emoji}</div>
-    <div class="charinfo"><strong>${escapeHTML(c.name)} ${c.id===state.turn?"⚔":""}</strong>
-    <small>Posición: ${c.x+1}, ${c.y+1} · ${c.id===state.turn?"É a súa quenda":"Agardando"}</small></div>
-         <button class="small" data-select="${c.id}">Seleccionar</button>
-     <button class="small danger" data-delete="${c.id}">🗑 Borrar</button>`;
-    el.querySelector('[data-select]').onclick=()=>selectCharacter(c.id);
-    el.querySelector('[data-delete]').onclick=()=>deleteCharacter(c.id);
-const del=document.createElement("button");
-del.className="small danger";
-del.textContent="🗑 Borrar";
-del.onclick=()=>deleteCharacter(c.id);
-el.appendChild(del);
-   list.appendChild(el);
- });
- const select=$("selectedCharacter");
- const previous=state.selected;
- select.innerHTML="";
- state.positions.forEach(c=>{
-   const opt=document.createElement("option");
-   opt.value=c.id;opt.textContent=c.emoji+" "+c.name;
-   select.appendChild(opt);
- });
- if(currentCharacter(previous))select.value=previous;
- else if(state.positions.length){state.selected=state.positions[0].id;select.value=state.selected;}
- const turn=currentTurnCharacter();
- $("turnLabel").textContent=turn?"Quenda actual: "+turn.emoji+" "+turn.name:"Non hai personaxes";
- $("moveStatus").textContent=canMove(state.selected)?"Podes mover este personaxe.":"Quenda doutro personaxe: o movemento está bloqueado.";
- if(isController)renderController();
+ const list=$("characterList");if(list){list.innerHTML="";state.positions.forEach(c=>{const el=document.createElement("div");el.className="character"+(c.id===state.turn?" active":"");el.innerHTML=`<div class="avatar">${escapeHTML(c.emoji)}</div><div class="charinfo"><strong>${escapeHTML(c.name)} ${c.id===state.turn?"⚔":""}</strong><small>${escapeHTML(c.type||"Personaxe")} · PV ${Number(c.sheet?.hp??0)}/${Number(c.sheet?.maxHp??0)} · ${c.id===state.turn?"É a súa quenda":"Agardando"}</small></div><button class="small" data-select="${c.id}">Seleccionar</button><button class="small" data-sheet="${c.id}">Ficha</button><button class="small danger" data-delete="${c.id}">🗑</button>`;el.querySelector("[data-select]").onclick=()=>selectCharacter(c.id);el.querySelector("[data-sheet]").onclick=()=>{showSection("sheets");openSheet(c.id)};el.querySelector("[data-delete]").onclick=()=>deleteCharacter(c.id);list.appendChild(el);});}
+ const sel=$("selectedCharacter");if(sel){const prev=state.selected;sel.innerHTML="";state.positions.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.emoji+" "+c.name;sel.appendChild(o)});if(currentCharacter(prev))sel.value=prev;else if(state.positions.length){state.selected=state.positions[0].id;sel.value=state.selected;}}
+ const turn=currentTurnCharacter();if($("turnLabel"))$("turnLabel").textContent=turn?"Quenda actual: "+turn.emoji+" "+turn.name:"Non hai personaxes";if($("moveStatus"))$("moveStatus").textContent=canMove(state.selected)?"Podes mover este personaxe.":"Quenda doutro personaxe: o movemento está bloqueado.";if($("mapTurn"))$("mapTurn").textContent=turn?turn.name:"—";if($("mapCount"))$("mapCount").textContent=state.positions.length;if($("roomBadge"))$("roomBadge").textContent=room;
+ if($("sheetCharacter")){const ss=$("sheetCharacter");const chosen=ss.value;ss.innerHTML="";state.positions.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.emoji+" "+c.name;ss.appendChild(o)});if(currentCharacter(chosen))ss.value=chosen;else if(state.selected)ss.value=state.selected;}
+ renderQuests();renderEncounter();if(isController)renderController();
 }
-
-function escapeHTML(s) {
- return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function selectCharacter(id){if(!currentCharacter(id))return;state.selected=id;render();}
+function centerSelected(){const c=currentCharacter(state.selected);if(c)alert(c.name+" está na columna "+(c.x+1)+", fila "+(c.y+1)+".")}
+function move(dx,dy){const id=isController?controllerId:state.selected;if(!canMove(id)){const msg="Non é a túa quenda. Agarda a que o personaxe actual pase a quenda.";if(isController)$("mobileTurn").textContent=msg;else $("moveStatus").textContent=msg;return;}const c=currentCharacter(id);if(!c)return;const nx=c.x+dx,ny=c.y+dy;if(nx<0||nx>11||ny<0||ny>7)return;if((nx===5&&ny>1&&ny<6)||(nx===6&&ny===4))return;if(state.positions.some(p=>p.id!==id&&p.x===nx&&p.y===ny))return;c.x=nx;c.y=ny;state.selected=id;saveState();}
+function nextTurn(){const id=isController?controllerId:state.selected;if(!canMove(id)){const msg="Non podes pasar a quenda doutro personaxe.";if(isController)$("mobileTurn").textContent=msg;else $("moveStatus").textContent=msg;return;}if(!state.positions.length)return;const index=state.positions.findIndex(c=>c.id===state.turn);state.turn=state.positions[(index+1+state.positions.length)%state.positions.length].id;state.selected=state.turn;state.updatedAt=Date.now();render();saveState();}
+function addCharacter(){const name=prompt("Nome do novo personaxe:");if(!name||!name.trim())return;const id="c"+Math.random().toString(36).slice(2,8);const spot=findFreeSpot();if(!spot){alert("O mapa está cheo.");return;}const emojis=["🧝","🛡️","🏹","🧙","🧚","🧑‍🚀","🗡️"];state.positions.push(normalizeCharacter({id,name:name.trim(),emoji:emojis[state.positions.length%emojis.length],type:"Heroe",...spot}));if(state.positions.length===1)state.turn=id;state.selected=id;render();saveState();showSection("characters");}
+function addCreature(){const name=prompt("Nome da criatura, monstro ou NPC:");if(!name||!name.trim())return;const type=prompt("Tipo (Monstro, NPC, Aliado, Xefe):","Monstro")||"Monstro";const spot=findFreeSpot();if(!spot){alert("O mapa está cheo.");return;}const id="c"+Math.random().toString(36).slice(2,8);const emoji=type.toLowerCase().includes("monstro")||type.toLowerCase().includes("xefe")?"🐉":"🧑";state.positions.push(normalizeCharacter({id,name:name.trim(),emoji,type,...spot}));render();saveState();}
+function findFreeSpot(){for(let y=0;y<8;y++)for(let x=0;x<12;x++){const blocked=(x===5&&y>1&&y<6)||(x===6&&y===4);if(!blocked&&!state.positions.some(c=>c.x===x&&c.y===y))return{x,y};}return null;}
+function deleteCharacter(id){const c=currentCharacter(id);if(!c)return;if(state.positions.length<=1){alert("Non podes borrar o último personaxe.");return;}if(!confirm("Queres borrar a "+c.name+"?"))return;state.positions=state.positions.filter(p=>p.id!==id);if(state.turn===id)state.turn=state.positions[0].id;if(state.selected===id)state.selected=state.turn;render();saveState();}
+function showSection(which){document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));if(which==="map"||which==="characters"){ $("mapPanel").style.display="";$("characterPanel").style.display="";}else{$("mapPanel").style.display="none";$("characterPanel").style.display="none";const el=$(which+"Section");if(el)el.classList.add("active");}if(which==="sheets"){if(!$("sheetCharacter").value&&state.selected)$("sheetCharacter").value=state.selected;openSheet($("sheetCharacter").value||state.selected);}if(which==="qrs")generateQRs();if(which==="campaign")campaignTab("quests");}
+function openSheet(id){const c=currentCharacter(id);if(!c)return;normalizeCharacter(c);const s=c.sheet;$("sheetCharacter").value=id;const scores=[["str","Forza"],["dex","Destreza"],["con","Constitución"],["int","Intelixencia"],["wis","Sabedoría"],["cha","Carisma"]];
+$("sheetContent").innerHTML=`
+ <div class="fieldrow"><div><label>Nome</label><input id="f_name" value="${escapeHTML(c.name)}"></div><div><label>Tipo</label><select id="f_type">${["Heroe","Aliado","NPC","Monstro","Xefe"].map(t=>`<option ${c.type===t?"selected":""}>${t}</option>`).join("")}</select></div></div>
+ <div class="fieldrow three"><div><label>Versión de regras</label><select id="f_rules"><option value="2014" ${s.rules==="2014"?"selected":""}>D&D 5e · 2014</option><option value="2024" ${s.rules!=="2014"?"selected":""}>D&D 5e · 2024</option></select></div><div><label>Clase</label><input id="f_className" value="${escapeHTML(s.className)}"></div><div><label>Especie / raza</label><input id="f_species" value="${escapeHTML(s.species)}"></div></div>
+ <div class="fieldrow three"><div><label>Nivel</label><input id="f_level" type="number" min="1" max="20" value="${s.level}"></div><div><label>Experiencia (PX)</label><input id="f_xp" type="number" min="0" value="${s.xp}"></div><div><label>Bonificación de competencia</label><input id="f_prof" type="number" value="${s.proficiency}"></div></div>
+ <h3>Características</h3><div class="mini-grid">${scores.map(([key,label])=>`<div><label>${label}</label><input id="f_${key}" type="number" min="1" max="30" value="${s.abilities[key]??10}" oninput="updateDerived()"><div class="hint" id="mod_${key}">Modificador: ${fmtMod(s.abilities[key]??10)}</div></div>`).join("")}</div>
+ <h3>Combate</h3><div class="fieldrow three"><div><label>Clase de armadura</label><input id="f_ac" type="number" value="${s.ac}"></div><div><label>Puntos de vida actuais</label><input id="f_hp" type="number" value="${s.hp}"></div><div><label>Puntos de vida máximos</label><input id="f_maxHp" type="number" value="${s.maxHp}"></div></div>
+ <div class="fieldrow three"><div><label>PV temporais</label><input id="f_tempHp" type="number" value="${s.tempHp}"></div><div><label>Velocidade (pés)</label><input id="f_speed" type="number" value="${s.speed}"></div><div><label>Aliñamento</label><input id="f_alignment" value="${escapeHTML(s.alignment)}"></div></div>
+ <div class="fieldrow"><div><label>Tiradas de salvación competentes (texto)</label><input id="f_savingThrows" value="${escapeHTML(s.savingThrows)}"></div><div><label>Habilidades / competencias (texto)</label><input id="f_skills" value="${escapeHTML(s.skills)}"></div></div>
+ <h3>Equipo e combate</h3><div class="fieldrow"><div><label>Armadura e escudo</label><textarea id="f_armor">${escapeHTML(s.armor)}</textarea></div><div><label>Armas e ataques (anota bonos e danos)</label><textarea id="f_weapons">${escapeHTML(s.weapons)}</textarea></div></div>
+ <label>Equipo e inventario</label><textarea id="f_equipment">${escapeHTML(s.equipment)}</textarea>
+ <h3>Maxia</h3><div class="fieldrow"><div><label>Aptitude máxica / CD / bono de ataque</label><textarea id="f_spellcasting">${escapeHTML(s.spellcasting)}</textarea></div><div><label>Espazos e recursos de maxia</label><textarea id="f_slots">${escapeHTML(s.slots)}</textarea></div></div>
+ <label>Conxuros coñecidos ou preparados</label><textarea id="f_spells">${escapeHTML(s.spells)}</textarea>
+ <h3>Rasgos e historia</h3><div class="fieldrow"><div><label>Rasgos, dotes e habilidades especiais</label><textarea id="f_features">${escapeHTML(s.features)}</textarea></div><div><label>Condicións e estados actuais</label><textarea id="f_conditions">${escapeHTML(s.conditions)}</textarea></div></div>
+ <label>Trasfondo</label><textarea id="f_background">${escapeHTML(s.background)}</textarea><label>Notas</label><textarea id="f_notes">${escapeHTML(s.notes)}</textarea>
+ <div class="statgrid" style="margin-top:12px"><div class="statbox"><small>Competencia</small><strong id="derivedProf">+${s.proficiency}</strong></div><div class="statbox"><small>Iniciativa (Destreza)</small><strong id="derivedInit">${fmtMod(s.abilities.dex)}</strong></div><div class="statbox"><small>CD máxica base*</small><strong id="derivedDC">${8+Number(s.proficiency)+modifier(s.abilities.wis)}</strong></div></div>
+ <p class="hint">*Estimación usando Sabedoría como característica máxica; cámbiao segundo a clase e as regras aplicables. Esta ficha é personalizable e non substitúe o texto oficial das regras.</p>`;
 }
-function selectCharacter(id) {
- if(!currentCharacter(id))return;
- state.selected=id;
- render();
-}
-function centerSelected() {
- const c=currentCharacter(state.selected);
- if(c)alert(c.name+" está na columna "+(c.x+1)+", fila "+(c.y+1)+".");
-}
-function move(dx,dy) {
- const id=isController?controllerId:state.selected;
- if(!canMove(id)) {
-   const msg="Non é a túa quenda. Agarda a que o personaxe actual pase a quenda.";
-   if(isController)$("mobileTurn").textContent=msg;
-   else $("moveStatus").textContent=msg;
-   return;
- }
- const c=currentCharacter(id);
- if(!c)return;
- const nx=c.x+dx, ny=c.y+dy;
- if(nx<0||nx>11||ny<0||ny>7)return;
- if((nx===5&&ny>1&&ny<6)||(nx===6&&ny===4))return;
- if(state.positions.some(p=>p.id!==id&&p.x===nx&&p.y===ny))return;
- c.x=nx;c.y=ny;
- state.selected=id;
- saveState();
-}
-function nextTurn() {
- const id=isController?controllerId:state.selected;
- if(!canMove(id)) {
-   const msg="Non podes pasar a quenda doutro personaxe.";
-   if(isController)$("mobileTurn").textContent=msg;
-   else $("moveStatus").textContent=msg;
-   return;
- }
- if(!state.positions.length)return;
- const index=state.positions.findIndex(c=>c.id===state.turn);
- state.turn=state.positions[(index+1+state.positions.length)%state.positions.length].id;
- state.selected=state.turn;
- state.updatedAt=Date.now();
- render();
- saveState();
-}
-function addCharacter() {
- const name=prompt("Nome do novo personaxe:");
- if(!name||!name.trim())return;
- const id="c"+Math.random().toString(36).slice(2,8);
- let spot=null;
- for(let y=0;y<8&&!spot;y++)for(let x=0;x<12&&!spot;x++){
-   const blocked=(x===5&&y>1&&y<6)||(x===6&&y===4);
-   if(!blocked&&!state.positions.some(c=>c.x===x&&c.y===y))spot={x,y};
- }
- if(!spot){alert("O mapa está cheo.");return;}
- const emojis=["🧝","🛡️","🏹","🧙","🧚","🧑‍🚀","🐉","🗡️"];
- state.positions.push({id,name:name.trim(),emoji:emojis[state.positions.length%emojis.length],...spot});
- if(state.positions.length===1)state.turn=id;
- state.selected=id;
- render();saveState();
-}
-  function deleteCharacter(id) {
-  const c = currentCharacter(id);
-  if (!c) return;
-
-  if (state.positions.length <= 1) {
-    alert("Non podes borrar o último personaxe.");
-    return;
-  }
-
-  if (!confirm("Queres borrar a " + c.name + "?")) return;
-
-  state.positions = state.positions.filter(p => p.id !== id);
-
-  if (state.turn === id) {
-    state.turn = state.positions[0].id;
-  }
-
-  if (state.selected === id) {
-    state.selected = state.turn;
-  }
-
-  state.updatedAt = Date.now();
-  render();
-  saveState();
-}
-function showSection(which) {
- $("qrsSection").hidden=which!=="qrs";
- $("connectionSection").hidden=which!=="connection";
- if(which==="qrs")generateQRs();
- document.querySelectorAll("main>.panel").forEach(el=>{
-   if(el.id==="qrsSection"||el.id==="connectionSection")return;
-   el.style.display=(which==="map"||which==="characters")?"":"";
- });
- if(which==="map")$("characterPanel").style.display="";
- if(which==="characters")$("characterPanel").style.display="";
-}
-
-function credentials() {
- return {
-   url:$("sbUrl")?.value.trim()||localStorage.getItem("dnd_sb_url")||"",
-   key:$("sbKey")?.value.trim()||localStorage.getItem("dnd_sb_key")||""
- };
-}
-function saveCredentials() {
- const c=credentials();
- if(!c.url||!c.key){setStatus("Falta a URL ou a clave pública de Supabase.","bad");return;}
- localStorage.setItem("dnd_sb_url",c.url);
- localStorage.setItem("dnd_sb_key",c.key);
- room=$("roomCode").value.trim()||"mesa-demo";
- localStorage.setItem("dnd_room",room);
- setStatus("Configuración gardada neste dispositivo. Preme Conectar para comprobar.","ok");
-}
-function disconnectSupabase() {
- if(pollTimer)clearInterval(pollTimer);
- pollTimer=null;client=null;
- setStatus("Desconectado. Os cambios só se gardan localmente.","");
-}
-async function connectSupabase() {
- const c=credentials();
- room=$("roomCode").value.trim()||room||"mesa-demo";
- if(!c.url||!c.key) {
-   setStatus("Introduce a URL e a clave pública de Supabase.","bad");
-   return;
- }
- if(!window.supabase) {
-   setStatus("Non se puido cargar a biblioteca de Supabase. Comproba a conexión a Internet.","bad");
-   return;
- }
- if(pollTimer)clearInterval(pollTimer);
- try {
-   client=window.supabase.createClient(c.url.replace(/\/+$/,""),c.key);
-   localStorage.setItem("dnd_sb_url",c.url);
-   localStorage.setItem("dnd_sb_key",c.key);
-   localStorage.setItem("dnd_room",room);
-   setStatus("Comprobando conexión e cargando a sala…");
-   const {data,error}=await client.rpc("dnd_atlas_get_state",{p_room_code:room});
-   if(error)throw error;
-   if(data && typeof data==="object" && data.positions) {
-     applyRemote(data);
-   } else {
-     await saveRemote();
-   }
-   setStatus("Conectado con Supabase · Sala "+room,"ok");
-   pollTimer=setInterval(pollRemote,1800);
-   render();
- } catch(e) {
-   client=null;
-   setStatus("Erro de Supabase: "+(e.message||String(e)),"bad");
-   console.error(e);
- }
-}
-function applyRemote(remote) {
- if(!remote||!Array.isArray(remote.positions))return;
- applyingRemote=true;
- const valid=remote.positions.filter(c=>c&&typeof c.id==="string"&&Number.isFinite(c.x)&&Number.isFinite(c.y));
- if(valid.length)state.positions=valid;
- if(state.positions.some(c=>c.id===remote.turn))state.turn=remote.turn;
- if(!currentCharacter(state.selected))state.selected=state.turn||state.positions[0]?.id;
- state.updatedAt=Number(remote.updatedAt||remote.updated_at||Date.now());
- lastRemoteAt=state.updatedAt;
- applyingRemote=false;
- render();
-}
-function stateForServer() {
- return {positions:state.positions,turn:state.turn,selected:state.selected,updatedAt:Date.now()};
-}
-async function saveRemote() {
- if(!client)return;
- const payload=stateForServer();
- const {error}=await client.rpc("dnd_atlas_save_state",{p_room_code:room,p_state:payload});
- if(error)throw error;
-}
-function saveState() {
- state.updatedAt=Date.now();
- render();
- if(!client) {
-   setStatus("Cambios locais. Conecta Supabase para sincronizar.","");
-   return;
- }
- saveQueue=saveQueue.then(async()=>{
-   try {
-     await saveRemote();
-     setStatus("Cambios gardados e sincronizados.","ok");
-   } catch(e) {
-     setStatus("Non se puideron gardar os cambios: "+(e.message||String(e)),"bad");
-   }
- });
-}
-async function pollRemote() {
- if(!client||applyingRemote)return;
- try {
-   const {data,error}=await client.rpc("dnd_atlas_get_state",{p_room_code:room});
-   if(error)throw error;
-   if(data&&Array.isArray(data.positions)) {
-     const remoteTime=Number(data.updatedAt||data.updated_at||0);
-     if(remoteTime>lastRemoteAt)applyRemote(data);
-   }
- } catch(e) {
-   setStatus("Erro ao actualizar a sala: "+(e.message||String(e)),"bad");
- }
-}
-function renderController() {
- const c=currentCharacter(controllerId);
- if(!c) {
-   $("mobileCharacter").textContent="Personaxe non atopado";
-   $("mobileTurn").textContent="Comproba o QR ou o código do personaxe.";
-   return;
- }
- $("mobileCharacter").textContent=c.emoji+" "+c.name;
- const turn=currentTurnCharacter();
- $("mobileTurn").textContent=isMyTurn()?"⚔ É a túa quenda! Podes mover.":"Agardando a quenda de "+(turn?turn.name:"outro personaxe")+".";
- document.querySelectorAll("#dpad button").forEach(b=>b.disabled=!isMyTurn());
-}
-function controllerURL(id) {
- const c=credentials();
- const url=new URL(location.href);
- url.search="";
- url.searchParams.set("mode","controller");
- url.searchParams.set("character",id);
- url.searchParams.set("room",room||"mesa-demo");
- if(c.url)url.searchParams.set("sburl",c.url);
- if(c.key)url.searchParams.set("sbkey",c.key);
- return url.href;
-}
-function generateQRs() {
- const output=$("qrOutput");
- if(!output)return;
- output.innerHTML="";
- if(!window.QRCode) {
-   output.textContent="Non se puido cargar o xerador de QR. Comproba a conexión a Internet e volve tentalo.";
-   return;
- }
- state.positions.forEach(c=>{
-   const card=document.createElement("div");
-   card.className="qr-card";
-   const title=document.createElement("strong");
-   title.textContent=c.emoji+" "+c.name;
-   const qr=document.createElement("div");
-   const link=document.createElement("div");
-   link.style.fontSize="10px";
-   link.textContent=controllerURL(c.id);
-   const copy=document.createElement("button");
-   copy.textContent="Copiar ligazón";
-   copy.onclick=async()=>{
-     try{await navigator.clipboard.writeText(controllerURL(c.id));copy.textContent="Copiada!";}
-     catch(e){prompt("Copia esta ligazón:",controllerURL(c.id));}
-   };
-   card.append(title,qr,link,copy);
-   output.appendChild(card);
-   new QRCode(qr,{text:controllerURL(c.id),width:160,height:160,colorDark:"#111111",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
- });
-}
-function setupMode() {
- const c=credentials();
- if($("sbUrl"))$("sbUrl").value=c.url;
- if($("sbKey"))$("sbKey").value=c.key;
- if($("roomCode"))$("roomCode").value=localStorage.getItem("dnd_room")||room;
- if(isController) {
-   $("main").style.display="none";
-   $("controller").style.display="block";
-   $("controller").style.maxWidth="520px";
-   document.querySelector("footer").style.display="none";
-   if(!controllerId) {
-     $("mobileStatus").textContent="Falta o identificador do personaxe no QR.";
-   }
- } else {
-   $("controller").style.display="none";
- }
-}
-document.addEventListener("keydown",e=>{
- if(isController)return;
- const keys={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
- if(keys[e.key]) {
-   e.preventDefault();
-   move(...keys[e.key]);
- }
-});
+function updateDerived(){const s={};["str","dex","con","int","wis","cha"].forEach(k=>{const el=$("f_"+k);if(el){s[k]=Number(el.value)||10;const m=$("mod_"+k);if(m)m.textContent="Modificador: "+fmtMod(s[k]);}});const p=Number($("f_prof")?.value)||2;if($("derivedProf"))$("derivedProf").textContent=(p>=0?"+":"")+p;if($("derivedInit"))$("derivedInit").textContent=fmtMod(s.dex||10);if($("derivedDC"))$("derivedDC").textContent=8+p+modifier(s.wis||10);}
+function saveSheetFromForm(){const id=$("sheetCharacter").value,c=currentCharacter(id);if(!c)return;const get=k=>$("f_"+k)?.value??"";c.name=get("name").trim()||c.name;c.type=get("type");const s=c.sheet;s.rules=get("rules");s.className=get("className");s.species=get("species");s.level=Number(get("level"))||1;s.xp=Number(get("xp"))||0;s.proficiency=Number(get("prof"))||2;s.abilities={};["str","dex","con","int","wis","cha"].forEach(k=>s.abilities[k]=Number(get(k))||10);s.ac=Number(get("ac"))||0;s.hp=Number(get("hp"))||0;s.maxHp=Number(get("maxHp"))||0;s.tempHp=Number(get("tempHp"))||0;s.speed=Number(get("speed"))||0;s.alignment=get("alignment");s.savingThrows=get("savingThrows");s.skills=get("skills");s.armor=get("armor");s.weapons=get("weapons");s.equipment=get("equipment");s.spellcasting=get("spellcasting");s.slots=get("slots");s.spells=get("spells");s.features=get("features");s.conditions=get("conditions");s.background=get("background");s.notes=get("notes");state.selected=id;saveState();openSheet(id);setStatus("Ficha gardada e sincronizada coa campaña cando Supabase está conectado.","ok");}
+function printSheet(){saveSheetFromForm();const c=currentCharacter($("sheetCharacter").value);if(!c)return;const s=c.sheet;const stats=[["Forza","str"],["Destreza","dex"],["Constitución","con"],["Intelixencia","int"],["Sabedoría","wis"],["Carisma","cha"]];$("printSheet").innerHTML=`<h1>D&D Atlas · Ficha de personaxe</h1><h2>${escapeHTML(c.name)}</h2><p>${escapeHTML(s.species)} · ${escapeHTML(s.className)} · Nivel ${s.level} · Regras ${s.rules}</p><div class="statgrid"><div class="statbox"><small>PV</small><strong>${s.hp}/${s.maxHp}</strong></div><div class="statbox"><small>CA</small><strong>${s.ac}</strong></div><div class="statbox"><small>Velocidade</small><strong>${s.speed} pés</strong></div></div><h3>Características</h3><div class="mini-grid">${stats.map(([n,k])=>`<div class="statbox"><small>${n}</small><strong>${s.abilities[k]} (${fmtMod(s.abilities[k])})</strong></div>`).join("")}</div>${[["Trasfondo",s.background],["Salvacións",s.savingThrows],["Habilidades",s.skills],["Armadura",s.armor],["Armas e ataques",s.weapons],["Equipo",s.equipment],["Maxia",s.spellcasting],["Espazos e recursos",s.slots],["Conxuros",s.spells],["Rasgos e dotes",s.features],["Condicións",s.conditions],["Notas",s.notes]].map(([n,v])=>`<h3>${n}</h3><p>${escapeHTML(v||"—").replace(/\n/g,"<br>")}</p>`).join("")}`;$("printSheet").classList.remove("hidden");window.print();setTimeout(()=>$("printSheet").classList.add("hidden"),1000);}
+function openMobileSheet(){const c=currentCharacter(controllerId);if(!c)return;const box=$("mobileSheet");box.classList.toggle("hidden");if(!box.classList.contains("hidden")){const s=c.sheet||newSheet();box.innerHTML=`<hr><h3>${escapeHTML(c.name)} · Ficha</h3><p>Regras ${s.rules} · ${escapeHTML(s.className)} nivel ${s.level}</p><p>PV: ${s.hp}/${s.maxHp} · CA: ${s.ac} · Velocidade: ${s.speed}</p><p>Armas: ${escapeHTML(s.weapons||"—")}</p><p>Conxuros: ${escapeHTML(s.spells||"—")}</p><p>Equipo: ${escapeHTML(s.equipment||"—")}</p>`;}}
+function campaignTab(tab){["quests","journal","encounters"].forEach(t=>{$(t+"Pane").classList.toggle("hidden",t!==tab);$("tab"+t[0].toUpperCase()+t.slice(1)).setAttribute("aria-current",t===tab?"page":"false");});if(tab==="journal")$("journalText").value=state.journal||"";}
+function addQuest(){const title=$("questTitle").value.trim();if(!title){alert("Escribe o nome da misión.");return;}state.quests=state.quests||[];state.quests.push({id:"q"+Date.now().toString(36),title,description:$("questDesc").value,status:$("questStatus").value});$("questTitle").value="";$("questDesc").value="";renderQuests();saveState();}
+function renderQuests(){const el=$("questList");if(!el)return;el.innerHTML="";(state.quests||[]).forEach(q=>{const d=document.createElement("div");d.className="quest"+(q.status==="done"?" done":"");d.innerHTML=`<strong>${escapeHTML(q.title)}</strong> <span class="pill">${q.status==="done"?"Completada":"Activa"}</span><p>${escapeHTML(q.description||"")}</p><div class="toolbar noprint"><button class="small" data-toggle>${q.status==="done"?"Reabrir":"Completar"}</button><button class="small danger" data-remove>Eliminar</button></div>`;d.querySelector("[data-toggle]").onclick=()=>{q.status=q.status==="done"?"active":"done";renderQuests();saveState()};d.querySelector("[data-remove]").onclick=()=>{state.quests=state.quests.filter(x=>x.id!==q.id);renderQuests();saveState()};el.appendChild(d);});if(!(state.quests||[]).length)el.innerHTML='<p class="hint">Aínda non hai misións.</p>';}
+function saveJournal(){state.journal=$("journalText").value;saveState();setStatus("Diario da campaña gardado.","ok");}
+function saveEncounter(){state.encounter=state.encounter||{};state.encounter.name=$("encounterName").value;state.encounter.notes=$("encounterNotes").value;state.encounter.order=state.encounter.order||state.positions.map(c=>c.id);renderEncounter();saveState();}
+function clearEncounter(){if(!confirm("Limpar a orde do encontro?"))return;state.encounter={name:"",notes:"",order:[]};renderEncounter();saveState();}
+function renderEncounter(){const el=$("encounterList");if(!el)return;const e=state.encounter||{};if($("encounterName")&&document.activeElement!==$("encounterName"))$("encounterName").value=e.name||"";if($("encounterNotes")&&document.activeElement!==$("encounterNotes"))$("encounterNotes").value=e.notes||"";const order=(e.order||[]).map(id=>currentCharacter(id)).filter(Boolean);if(!order.length){el.innerHTML='<p class="hint">Garda un encontro para crear unha orde manual de iniciativa.</p>';return;}el.innerHTML=`<h3>${escapeHTML(e.name||"Encontro actual")}</h3><p>${escapeHTML(e.notes||"")}</p>`;order.forEach((c,i)=>{const row=document.createElement("div");row.className="character";row.innerHTML=`<span class="pill">${i+1}</span><span style="font-size:24px">${escapeHTML(c.emoji)}</span><div class="charinfo"><strong>${escapeHTML(c.name)}</strong><small>PV ${c.sheet.hp}/${c.sheet.maxHp}</small></div><button class="small" data-up>↑</button><button class="small" data-down>↓</button><button class="small" data-turn>Dar quenda</button>`;row.querySelector("[data-up]").onclick=()=>reorderEncounter(c.id,-1);row.querySelector("[data-down]").onclick=()=>reorderEncounter(c.id,1);row.querySelector("[data-turn]").onclick=()=>{state.turn=c.id;state.selected=c.id;render();saveState()};el.appendChild(row);});}
+function reorderEncounter(id,delta){const arr=state.encounter.order;const i=arr.indexOf(id),j=i+delta;if(i<0||j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];renderEncounter();saveState();}
+function credentials(){return{url:$("sbUrl")?.value.trim()||localStorage.getItem("dnd_sb_url")||"",key:$("sbKey")?.value.trim()||localStorage.getItem("dnd_sb_key")||""}}
+function saveCredentials(){const c=credentials();if(!c.url||!c.key){setStatus("Falta a URL ou a clave pública de Supabase.","bad");return;}localStorage.setItem("dnd_sb_url",c.url);localStorage.setItem("dnd_sb_key",c.key);room=$("roomCode").value.trim()||"mesa-demo";localStorage.setItem("dnd_room",room);setStatus("Configuración gardada neste dispositivo. Preme Conectar para comprobar.","ok");}
+function disconnectSupabase(){if(pollTimer)clearInterval(pollTimer);pollTimer=null;client=null;setStatus("Desconectado. Os cambios só se gardan localmente.","");}
+async function connectSupabase(){const c=credentials();room=$("roomCode").value.trim()||room||"mesa-demo";if(!c.url||!c.key){setStatus("Introduce a URL e a clave pública de Supabase.","bad");return;}if(!window.supabase){setStatus("Non se puido cargar a biblioteca de Supabase. Comproba Internet.","bad");return;}if(pollTimer)clearInterval(pollTimer);try{client=window.supabase.createClient(c.url.replace(/\/+$/,""),c.key);localStorage.setItem("dnd_sb_url",c.url);localStorage.setItem("dnd_sb_key",c.key);localStorage.setItem("dnd_room",room);setStatus("Comprobando conexión e cargando a sala…");const {data,error}=await client.rpc("dnd_atlas_get_state",{p_room_code:room});if(error)throw error;if(data&&typeof data==="object"&&Array.isArray(data.positions)){applyRemote(data);}else{await saveRemote();}setStatus("Conectado con Supabase · Sala "+room,"ok");pollTimer=setInterval(pollRemote,1800);render();}catch(e){client=null;setStatus("Erro de Supabase: "+(e.message||String(e)),"bad");console.error(e);}}
+function applyRemote(remote){if(!remote||!Array.isArray(remote.positions))return;applyingRemote=true;const valid=remote.positions.filter(c=>c&&typeof c.id==="string"&&Number.isFinite(c.x)&&Number.isFinite(c.y)).map(normalizeCharacter);if(valid.length)state.positions=valid;if(state.positions.some(c=>c.id===remote.turn))state.turn=remote.turn;if(!currentCharacter(state.selected))state.selected=state.turn||state.positions[0]?.id;state.quests=Array.isArray(remote.quests)?remote.quests:state.quests||[];state.journal=typeof remote.journal==="string"?remote.journal:state.journal||"";state.encounter=remote.encounter&&typeof remote.encounter==="object"?remote.encounter:state.encounter||{name:"",notes:"",order:[]};state.updatedAt=Number(remote.updatedAt||remote.updated_at||Date.now());lastRemoteAt=state.updatedAt;applyingRemote=false;render();}
+function stateForServer(){return{positions:state.positions,turn:state.turn,selected:state.selected,quests:state.quests||[],journal:state.journal||"",encounter:state.encounter||{},updatedAt:Date.now()};}
+async function saveRemote(){if(!client)return;const payload=stateForServer();const {error}=await client.rpc("dnd_atlas_save_state",{p_room_code:room,p_state:payload});if(error)throw error;}
+function saveState(){state.updatedAt=Date.now();render();if(!client){setStatus("Cambios locais. Conecta Supabase para sincronizar.","");return;}const stamp=state.updatedAt;saveQueue=saveQueue.then(async()=>{try{await saveRemote();lastRemoteAt=Math.max(lastRemoteAt,stamp);setStatus("Cambios gardados e sincronizados.","ok");}catch(e){setStatus("Non se puideron gardar os cambios: "+(e.message||String(e)),"bad");}});}
+async function pollRemote(){if(!client||applyingRemote)return;try{const {data,error}=await client.rpc("dnd_atlas_get_state",{p_room_code:room});if(error)throw error;if(data&&Array.isArray(data.positions)){const remoteTime=Number(data.updatedAt||data.updated_at||0);if(remoteTime>lastRemoteAt)applyRemote(data);}}catch(e){setStatus("Erro ao actualizar a sala: "+(e.message||String(e)),"bad");}}
+function renderController(){const c=currentCharacter(controllerId);if(!c){$("mobileCharacter").textContent="Personaxe non atopado";$("mobileTurn").textContent="Comproba o QR ou o código do personaxe.";document.querySelectorAll("#dpad button").forEach(b=>b.disabled=true);return;}$("mobileCharacter").textContent=c.emoji+" "+c.name;const turn=currentTurnCharacter();$("mobileTurn").textContent=isMyTurn()?"⚔ É a túa quenda! Podes mover.":"Agardando a quenda de "+(turn?turn.name:"outro personaxe")+".";document.querySelectorAll("#dpad button").forEach(b=>b.disabled=!isMyTurn());}
+function controllerURL(id){const c=credentials();const url=new URL(location.href);url.search="";url.searchParams.set("mode","controller");url.searchParams.set("character",id);url.searchParams.set("room",room||"mesa-demo");if(c.url)url.searchParams.set("sburl",c.url);if(c.key)url.searchParams.set("sbkey",c.key);return url.href;}
+function generateQRs(){const output=$("qrOutput");if(!output)return;output.innerHTML="";if(!window.QRCode){output.textContent="Non se puido cargar o xerador QR. Comproba Internet.";return;}state.positions.forEach(c=>{const card=document.createElement("div");card.className="qr-card";const title=document.createElement("strong");title.textContent=c.emoji+" "+c.name;const qr=document.createElement("div");const link=document.createElement("div");link.style.fontSize="10px";link.textContent=controllerURL(c.id);const copy=document.createElement("button");copy.textContent="Copiar ligazón";copy.onclick=async()=>{try{await navigator.clipboard.writeText(controllerURL(c.id));copy.textContent="Copiada!";}catch(e){prompt("Copia esta ligazón:",controllerURL(c.id));}};card.append(title,qr,link,copy);output.appendChild(card);new QRCode(qr,{text:controllerURL(c.id),width:160,height:160,colorDark:"#111111",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});});}
+function setupMode(){const c=credentials();if($("sbUrl"))$("sbUrl").value=c.url;if($("sbKey"))$("sbKey").value=c.key;if($("roomCode"))$("roomCode").value=localStorage.getItem("dnd_room")||room;if(isController){$("main").style.display="none";$("controller").style.display="block";$("controller").style.maxWidth="520px";document.querySelector("footer").style.display="none";if(!controllerId)$("mobileStatus").textContent="Falta o identificador do personaxe no QR.";}else $("controller").style.display="none";}
+document.addEventListener("keydown",e=>{if(isController)return;const keys={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};if(keys[e.key]){e.preventDefault();move(...keys[e.key]);}});
 window.addEventListener("beforeunload",()=>{if(pollTimer)clearInterval(pollTimer);});
-
-async function init() {
- const savedRoom=localStorage.getItem("dnd_room");
- if(savedRoom)room=savedRoom;
- setupMode();
- render();
- if(isController) {
-   const c=credentials();
-   if(c.url&&c.key) {
-     $("mobileStatus").textContent="Conectando coa sala "+room+"…";
-     await connectSupabase();
-   } else {
-     $("mobileStatus").textContent="Este mando non ten a configuración de Supabase. Xera de novo os QR desde o ordenador conectado.";
-   }
- } else {
-   const c=credentials();
-   if(c.url&&c.key) await connectSupabase();
- }
-}
+async function init(){const savedRoom=localStorage.getItem("dnd_room");if(savedRoom)room=savedRoom;setupMode();render();if(isController){const c=credentials();if(c.url&&c.key){$("mobileStatus").textContent="Conectando coa sala "+room+"…";await connectSupabase();}else $("mobileStatus").textContent="Este mando non ten a configuración de Supabase. Xera de novo os QR desde o ordenador conectado.";}else{const c=credentials();if(c.url&&c.key)await connectSupabase();}if(state.selected)openSheet(state.selected);}
 init();
 </script>
-</body>
-</html>
+</body></html>
