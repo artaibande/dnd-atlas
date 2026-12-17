@@ -72,7 +72,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <p class="hint">Os campos gárdanse dentro do estado da campaña. Escolle regras por personaxe: 5e 2014 ou revisión 2024. Os cálculos mostrados son auxiliares; comproba as regras da túa edición para casos especiais.</p>
     <label for="sheetCharacter">Personaxe</label><select id="sheetCharacter" onchange="openSheet(this.value)"></select>
     <div id="sheetContent"></div>
-    <div class="toolbar noprint"><button class="primary" onclick="saveSheetFromForm()">💾 Gardar ficha</button><button onclick="printSheet()">🖨 Imprimir / Gardar PDF</button></div>
+    <div class="toolbar noprint"><button class="primary" onclick="saveSheetFromForm()">💾 Gardar ficha</button><button onclick="printSheet()">🖨 Imprimir resumo</button><button class="primary" onclick="exportOfficialPDF()">📄 Exportar PDF oficial de D&D</button></div>
+    <div id="officialPdfStatus" class="status noprint">O PDF oficial conservará o deseño orixinal; os datos da ficha trasladaranse automaticamente cando os campos do documento o permitan.</div>
     <div id="printSheet" class="print-sheet hidden"></div>
   </section>
   <section class="panel wide section" id="campaignSection">
@@ -121,6 +122,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <footer>D&D Atlas · Taboleiro privado de campaña</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -186,6 +188,51 @@ $("sheetContent").innerHTML=`
 }
 function updateDerived(){const s={};["str","dex","con","int","wis","cha"].forEach(k=>{const el=$("f_"+k);if(el){s[k]=Number(el.value)||10;const m=$("mod_"+k);if(m)m.textContent="Modificador: "+fmtMod(s[k]);}});const p=Number($("f_prof")?.value)||2;if($("derivedProf"))$("derivedProf").textContent=(p>=0?"+":"")+p;if($("derivedInit"))$("derivedInit").textContent=fmtMod(s.dex||10);if($("derivedDC"))$("derivedDC").textContent=8+p+modifier(s.wis||10);}
 function saveSheetFromForm(){const id=$("sheetCharacter").value,c=currentCharacter(id);if(!c)return;const get=k=>$("f_"+k)?.value??"";c.name=get("name").trim()||c.name;c.type=get("type");const s=c.sheet;s.rules=get("rules");s.className=get("className");s.species=get("species");s.level=Number(get("level"))||1;s.xp=Number(get("xp"))||0;s.proficiency=Number(get("prof"))||2;s.abilities={};["str","dex","con","int","wis","cha"].forEach(k=>s.abilities[k]=Number(get(k))||10);s.ac=Number(get("ac"))||0;s.hp=Number(get("hp"))||0;s.maxHp=Number(get("maxHp"))||0;s.tempHp=Number(get("tempHp"))||0;s.speed=Number(get("speed"))||0;s.alignment=get("alignment");s.savingThrows=get("savingThrows");s.skills=get("skills");s.armor=get("armor");s.weapons=get("weapons");s.equipment=get("equipment");s.spellcasting=get("spellcasting");s.slots=get("slots");s.spells=get("spells");s.features=get("features");s.conditions=get("conditions");s.background=get("background");s.notes=get("notes");state.selected=id;saveState();openSheet(id);setStatus("Ficha gardada e sincronizada coa campaña cando Supabase está conectado.","ok");}
+function pdfText(v){return String(v??"").replace(/[\r\n]+/g," · ").trim().slice(0,180)}
+function normPdfName(v){return String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")}
+function setPdfText(form, aliases, value){
+ const target=aliases.map(normPdfName);let fields=[];
+ try{fields=form.getFields()}catch(e){return false}
+ for(const field of fields){const n=normPdfName(field.getName());if(target.some(a=>n===a||n.includes(a)||a.includes(n))){try{if(typeof field.setText==="function"){field.setText(pdfText(value));return true}}catch(e){}}
+ }
+ return false;
+}
+function sheetPdfValues(c){const s=c.sheet||newSheet(),a=s.abilities||{};return [
+ [["charactername","charactername1","name"],c.name],[["classlevel","classandlevel","class"],`${s.className} ${s.level}`],[["background"],s.background],[["playername","player"],""],[["race","species"],s.species],[["alignment"],s.alignment],[["experiencepoints","experience","xp"],s.xp],
+ [["strength","str"],a.str],[["dexterity","dex"],a.dex],[["constitution","con"],a.con],[["intelligence","int"],a.int],[["wisdom","wis"],a.wis],[["charisma","cha"],a.cha],
+ [["armorclass","ac"],s.ac],[["initiative"],fmtMod(a.dex)],[["speed"],s.speed],[["hitpointmaximum","maximumhitpoints","maxhp"],s.maxHp],[["currenthitpoints","currenthp","hp"],s.hp],[["temporaryhitpoints","temphp"],s.tempHp],[["proficiencybonus","proficiency"],`+${s.proficiency}`],
+ [["passivewisdomperception","passiveperception"],10+modifier(a.wis)],[["otherproficiencieslanguages","proficiencieslanguages"],s.skills],[["featuresandtraits","featurestraits"],s.features],[["equipment"],s.equipment],[["attacksandspellcasting","attacks"],s.weapons],[["personalitytraits"],""],[["ideals"],""],[["bonds"],""],[["flaws"],""],[["treasure"],""],[["characterbackstory","backstory"],s.notes],[["characterappearance","appearance"],""],[["additionalfeaturestraits"],s.features]
+ ]}
+async function exportOfficialPDF(){
+ const status=$("officialPdfStatus");const setMsg=(t,bad=false)=>{if(status){status.textContent=t;status.className="status noprint "+(bad?"bad":"ok")}};
+ try{
+  if(typeof PDFLib==="undefined")throw new Error("Non se cargou a biblioteca PDF. Comproba a conexión a Internet e volve intentalo.");
+  saveSheetFromForm();const c=currentCharacter($("sheetCharacter").value);if(!c)throw new Error("Selecciona un personaxe.");const s=c.sheet;
+  const url=s.rules==="2014"?"https://media.wizards.com/2016/dnd/downloads/5E_CharacterSheet_Fillable.pdf":"https://media.dndbeyond.com/compendium-images/free-rules/downloads/2024-character-sheet.pdf";
+  setMsg("Descargando a ficha oficial de D&D…");
+  const response=await fetch(url,{mode:"cors",cache:"no-store"});if(!response.ok)throw new Error("O servidor oficial non permitiu descargar o PDF (HTTP "+response.status+"). Podes abrir o PDF oficial e comprobar a conexión.");
+  const bytes=await response.arrayBuffer();const pdfDoc=await PDFLib.PDFDocument.load(bytes);const font=await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);let filled=0;
+  if(s.rules==="2014"){
+   const form=pdfDoc.getForm();
+   for(const [aliases,value] of sheetPdfValues(c)){if(value!==""&&value!==undefined&&value!==null&&setPdfText(form,aliases,value))filled++;}
+   try{form.flatten()}catch(e){}
+  } else {
+   // A ficha oficial de 2024 é un PDF de impresión, non un formulario con campos editables.
+   // Engádese unha capa de datos sobre o documento oficial e un anexo completo para non perder texto longo.
+   const page=pdfDoc.getPages()[0],size=page.getSize(),W=size.width,H=size.height;
+   const draw=(text,x,y,max=120)=>{const t=pdfText(text);if(!t)return;page.drawText(t.slice(0,max),{x:W*x,y:H*y,size:7,font,color:PDFLib.rgb(0.08,0.08,0.08),maxWidth:W*.24});filled++};
+   // Campos de identificación e estatísticas principais; o PDF oficial queda como fondo auténtico.
+   draw(c.name,.055,.925,50);draw(`${s.className} · Nv ${s.level}`,.055,.875,45);draw(s.background,.31,.875,38);draw(s.species,.53,.875,30);draw(s.alignment,.78,.875,22);draw(s.xp,.88,.845,12);
+   draw(s.ac,.72,.81,4);draw(s.hp,.82,.785,5);draw(s.maxHp,.91,.785,5);draw(s.tempHp,.82,.755,5);draw(s.proficiency,.07,.715,5);draw(fmtMod(s.abilities.dex),.53,.81,5);draw(s.speed,.62,.81,5);
+   const keys=["str","dex","con","int","wis","cha"];keys.forEach((k,i)=>{draw(s.abilities[k],.06,.65-i*.065,4);draw(fmtMod(s.abilities[k]),.12,.65-i*.065,4)});
+   const appendix=pdfDoc.addPage([612,792]);const black=PDFLib.rgb(.08,.08,.08),gold=PDFLib.rgb(.42,.31,.13);let y=750;
+   const heading=t=>{appendix.drawText(t,{x:38,y,size:13,font, color:gold});y-=21};const line=(label,value)=>{const txt=pdfText(value)||"—";appendix.drawText(label,{x:38,y,size:9,font,color:black});y-=12;for(let i=0;i<txt.length;i+=100){appendix.drawText(txt.slice(i,i+100),{x:48,y,size:9,font,color:black,maxWidth:520});y-=12;if(y<45){y=750;}}y-=4;};
+   appendix.drawText("D&D ATLAS · DATOS DO PERSONAXE",{x:38,y,size:16,font,color:gold});y-=28;line("Nome",c.name);line("Versión de regras",s.rules);line("Clase / nivel / especie",`${s.className} / ${s.level} / ${s.species}`);line("Trasfondo e aliñamento",`${s.background} / ${s.alignment}`);heading("Características e combate");line("Forza · Destreza · Constitución · Intelixencia · Sabedoría · Carisma",keys.map(k=>`${k.toUpperCase()} ${s.abilities[k]} (${fmtMod(s.abilities[k])})`).join(" | "));line("CA · PV actuais/máximos · PV temporais · Velocidade",`${s.ac} · ${s.hp}/${s.maxHp} · ${s.tempHp} · ${s.speed}`);line("Competencia · Iniciativa · CD máxica base",`+${s.proficiency} · ${fmtMod(s.abilities.dex)} · ${8+Number(s.proficiency)+modifier(s.abilities.wis)}`);heading("Competencias, equipo e maxia");line("Salvacións",s.savingThrows);line("Habilidades",s.skills);line("Armadura e escudo",s.armor);line("Armas e ataques",s.weapons);line("Equipo e inventario",s.equipment);line("Aptitude máxica",s.spellcasting);line("Espazos e recursos",s.slots);line("Conxuros",s.spells);heading("Rasgos e historia");line("Rasgos e dotes",s.features);line("Condicións",s.conditions);line("Notas e trasfondo",s.notes);
+  }
+  const out=await pdfDoc.save();const blob=new Blob([out],{type:"application/pdf"});const link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download=`${c.name.replace(/[^a-z0-9_-]+/gi,"-")}-ficha-oficial-${s.rules}.pdf`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+  setMsg(s.rules==="2014"?`PDF oficial de 2014 xerado. Campos cubertos automaticamente: ${filled}. Revisa os campos que non se puideron asociar.`:"PDF oficial de 2024 xerado co deseño orixinal, datos principais superpostos e un anexo cos datos completos. Revisa a posición dos campos antes de imprimir.");
+ }catch(e){setMsg("Non se puido xerar o PDF: "+(e.message||String(e))+". Se o navegador bloquea a descarga oficial, abre o PDF desde a web oficial e comproba que tes conexión.",true);console.error(e)}
+}
 function printSheet(){saveSheetFromForm();const c=currentCharacter($("sheetCharacter").value);if(!c)return;const s=c.sheet;const stats=[["Forza","str"],["Destreza","dex"],["Constitución","con"],["Intelixencia","int"],["Sabedoría","wis"],["Carisma","cha"]];$("printSheet").innerHTML=`<h1>D&D Atlas · Ficha de personaxe</h1><h2>${escapeHTML(c.name)}</h2><p>${escapeHTML(s.species)} · ${escapeHTML(s.className)} · Nivel ${s.level} · Regras ${s.rules}</p><div class="statgrid"><div class="statbox"><small>PV</small><strong>${s.hp}/${s.maxHp}</strong></div><div class="statbox"><small>CA</small><strong>${s.ac}</strong></div><div class="statbox"><small>Velocidade</small><strong>${s.speed} pés</strong></div></div><h3>Características</h3><div class="mini-grid">${stats.map(([n,k])=>`<div class="statbox"><small>${n}</small><strong>${s.abilities[k]} (${fmtMod(s.abilities[k])})</strong></div>`).join("")}</div>${[["Trasfondo",s.background],["Salvacións",s.savingThrows],["Habilidades",s.skills],["Armadura",s.armor],["Armas e ataques",s.weapons],["Equipo",s.equipment],["Maxia",s.spellcasting],["Espazos e recursos",s.slots],["Conxuros",s.spells],["Rasgos e dotes",s.features],["Condicións",s.conditions],["Notas",s.notes]].map(([n,v])=>`<h3>${n}</h3><p>${escapeHTML(v||"—").replace(/\n/g,"<br>")}</p>`).join("")}`;$("printSheet").classList.remove("hidden");window.print();setTimeout(()=>$("printSheet").classList.add("hidden"),1000);}
 function openMobileSheet(){const c=currentCharacter(controllerId);if(!c)return;const box=$("mobileSheet");box.classList.toggle("hidden");if(!box.classList.contains("hidden")){const s=c.sheet||newSheet();box.innerHTML=`<hr><h3>${escapeHTML(c.name)} · Ficha</h3><p>Regras ${s.rules} · ${escapeHTML(s.className)} nivel ${s.level}</p><p>PV: ${s.hp}/${s.maxHp} · CA: ${s.ac} · Velocidade: ${s.speed}</p><p>Armas: ${escapeHTML(s.weapons||"—")}</p><p>Conxuros: ${escapeHTML(s.spells||"—")}</p><p>Equipo: ${escapeHTML(s.equipment||"—")}</p>`;}}
 function campaignTab(tab){["quests","journal","encounters"].forEach(t=>{$(t+"Pane").classList.toggle("hidden",t!==tab);$("tab"+t[0].toUpperCase()+t.slice(1)).setAttribute("aria-current",t===tab?"page":"false");});if(tab==="journal")$("journalText").value=state.journal||"";}
